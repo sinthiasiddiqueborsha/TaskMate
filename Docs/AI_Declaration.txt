@@ -4,8 +4,8 @@
 
 Name: Sinthia Siddique Borsha
 Student ID: 22301041
-Assignment: Milestone1
-Date: 16/11/2026
+Assignment: Milestone1 and 2
+Date: 05/12/2026
 
 ------------------------------------------------------------
 1. AI TOOLS USED (check all that apply)
@@ -47,8 +47,7 @@ Section: Screen design, page layouts, and application navigation
 File: task_app_schema.pdf
 Section: Database tables, attributes, keys, and relationships
 
-File: ______________________________
-Section: ____________________________
+File: app folder
 
 
 ------------------------------------------------------------
@@ -61,6 +60,6 @@ I declare that:
 - I take full responsibility for my submission
 
 Signature: Borsha
-Date: 16/11/2026
+Date: 05/12/2026
 
 ============================================================

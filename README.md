@@ -13,7 +13,7 @@ SmartTask is a professional, feature-rich Android productivity and task manageme
 
 ---
 
-##  Key Features (18 Implemented Features)
+##  Key Features
 
 1. **User Dashboard:** Real-time task listing using RecyclerView with reactive Room `Flow` updates.
 2. **Add New Task:** Creation flow supporting title, description, category, priority, due date, and due time.

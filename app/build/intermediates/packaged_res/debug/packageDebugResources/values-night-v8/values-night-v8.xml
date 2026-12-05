@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#0F172A</color>
+    <color name="black">#FF000000</color>
+    <color name="card_hero_bg">#1E1B4B</color>
+    <color name="card_stroke">#334155</color>
+    <color name="danger">#EF4444</color>
+    <color name="main_text">#F8FAFC</color>
+    <color name="on_primary">#0F172A</color>
+    <color name="on_primary_container">#E0E7FF</color>
+    <color name="on_secondary">#0F172A</color>
+    <color name="on_secondary_container">#EDE9FE</color>
+    <color name="primary">#818CF8</color>
+    <color name="primary_container">#1E1B4B</color>
+    <color name="primary_variant">#6366F1</color>
+    <color name="priority_high">#EF4444</color>
+    <color name="priority_low">#22C55E</color>
+    <color name="priority_medium">#FBBF24</color>
+    <color name="progress_bg">#334155</color>
+    <color name="secondary">#A78BFA</color>
+    <color name="secondary_container">#2E1065</color>
+    <color name="secondary_text">#94A3B8</color>
+    <color name="secondary_variant">#8B5CF6</color>
+    <color name="success">#22C55E</color>
+    <color name="surface">#1E293B</color>
+    <color name="surface_variant">#334155</color>
+    <color name="warning">#FBBF24</color>
+    <color name="white">#FFFFFFFF</color>
+    <style name="Theme.SmartTask" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurface">@color/main_text</item>
+        <item name="colorOnSurfaceVariant">@color/secondary_text</item>
+
+        <item name="colorError">@color/danger</item>
+
+        <item name="materialCardViewStyle">@style/Widget.SmartTask.CardView</item>
+    </style>
+</resources>

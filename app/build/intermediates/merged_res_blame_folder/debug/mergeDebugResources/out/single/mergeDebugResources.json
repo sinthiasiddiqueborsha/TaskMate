@@ -1,0 +1,86 @@
+[
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\layout_fragment_history.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\fragment_history.xml"
+    },
+    {
+        "merged": "com.smarttask.app-debug-43:/layout_activity_main.xml.flat",
+        "source": "com.smarttask.app-main-45:/layout/activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\layout_activity_add_task.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\activity_add_task.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\layout_fragment_settings.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\fragment_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\layout_dialog_add_task.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\dialog_add_task.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\layout_fragment_search.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\fragment_search.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\drawable_bg_badge_rounded.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\drawable\\bg_badge_rounded.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\layout_activity_edit_task.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\activity_edit_task.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\drawable_bg_progress_bar.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\drawable\\bg_progress_bar.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\layout_activity_task_details.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\activity_task_details.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\menu_bottom_nav_menu.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\menu\\bottom_nav_menu.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\drawable_ic_drag_handle.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\drawable\\ic_drag_handle.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\layout_item_task.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\item_task.xml"
+    },
+    {
+        "merged": "com.smarttask.app-debug-43:/menu_toolbar_menu.xml.flat",
+        "source": "com.smarttask.app-main-45:/menu/toolbar_menu.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\layout_fragment_archive.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\fragment_archive.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-debug-43:\\layout_fragment_dashboard.xml.flat",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\fragment_dashboard.xml"
+    }
+]

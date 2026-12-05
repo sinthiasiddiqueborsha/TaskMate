@@ -1,0 +1,46 @@
+com.smarttask.app-lifecycle-livedata-core-ktx-2.7.0-0 C:\Users\borsh\.gradle\caches\8.11.1\transforms\016aff4beda152710057bd625701b15b\transformed\lifecycle-livedata-core-ktx-2.7.0\res
+com.smarttask.app-customview-poolingcontainer-1.0.0-1 C:\Users\borsh\.gradle\caches\8.11.1\transforms\0d8ab45691af95530a0e86cab4d8ae59\transformed\customview-poolingcontainer-1.0.0\res
+com.smarttask.app-savedstate-1.2.1-2 C:\Users\borsh\.gradle\caches\8.11.1\transforms\14e6e4e5271ab942ca1b2cf86af8a182\transformed\savedstate-1.2.1\res
+com.smarttask.app-coordinatorlayout-1.1.0-3 C:\Users\borsh\.gradle\caches\8.11.1\transforms\1a963390cae14868a5fb4f0f35b8890c\transformed\coordinatorlayout-1.1.0\res
+com.smarttask.app-core-ktx-1.13.0-4 C:\Users\borsh\.gradle\caches\8.11.1\transforms\1b37758433c415d8d9811921c57ad193\transformed\core-ktx-1.13.0\res
+com.smarttask.app-constraintlayout-2.1.4-5 C:\Users\borsh\.gradle\caches\8.11.1\transforms\29a2b6ef2661af0f86780f3c79a94695\transformed\constraintlayout-2.1.4\res
+com.smarttask.app-emoji2-1.2.0-6 C:\Users\borsh\.gradle\caches\8.11.1\transforms\37c70909126ac7c75cdae9a5f4566c2e\transformed\emoji2-1.2.0\res
+com.smarttask.app-drawerlayout-1.1.1-7 C:\Users\borsh\.gradle\caches\8.11.1\transforms\3c8e7b5fc5de883241b6a582225c39f7\transformed\drawerlayout-1.1.1\res
+com.smarttask.app-cardview-1.0.0-8 C:\Users\borsh\.gradle\caches\8.11.1\transforms\4055be9bcb2f841a9e35e799219821ec\transformed\cardview-1.0.0\res
+com.smarttask.app-fragment-ktx-1.6.2-9 C:\Users\borsh\.gradle\caches\8.11.1\transforms\4090827615d66220e74b7811149159ec\transformed\fragment-ktx-1.6.2\res
+com.smarttask.app-startup-runtime-1.1.1-10 C:\Users\borsh\.gradle\caches\8.11.1\transforms\46c8c66e907fa20dcb62c530858b6064\transformed\startup-runtime-1.1.1\res
+com.smarttask.app-activity-1.8.2-11 C:\Users\borsh\.gradle\caches\8.11.1\transforms\46ecea9b7781ba10396eba1af978e9c7\transformed\activity-1.8.2\res
+com.smarttask.app-core-runtime-2.2.0-12 C:\Users\borsh\.gradle\caches\8.11.1\transforms\4a96609005e02706e8c3d8d183db8fa0\transformed\core-runtime-2.2.0\res
+com.smarttask.app-fragment-1.6.2-13 C:\Users\borsh\.gradle\caches\8.11.1\transforms\4be45222d1f08fadb821b35104b7bec6\transformed\fragment-1.6.2\res
+com.smarttask.app-room-ktx-2.6.1-14 C:\Users\borsh\.gradle\caches\8.11.1\transforms\51cfe5d7615a502b0235e51216bdaaea\transformed\room-ktx-2.6.1\res
+com.smarttask.app-core-1.13.0-15 C:\Users\borsh\.gradle\caches\8.11.1\transforms\604bd838405e965a2e2befc947d978f9\transformed\core-1.13.0\res
+com.smarttask.app-emoji2-views-helper-1.2.0-16 C:\Users\borsh\.gradle\caches\8.11.1\transforms\62cfed83e1f09a64f7306f9b4888d828\transformed\emoji2-views-helper-1.2.0\res
+com.smarttask.app-appcompat-1.6.1-17 C:\Users\borsh\.gradle\caches\8.11.1\transforms\884ac9d9f180d28a7e056bbf96795898\transformed\appcompat-1.6.1\res
+com.smarttask.app-material-1.12.0-18 C:\Users\borsh\.gradle\caches\8.11.1\transforms\8d51a4780e378f4e85a25e668a0281c2\transformed\material-1.12.0\res
+com.smarttask.app-recyclerview-1.3.2-19 C:\Users\borsh\.gradle\caches\8.11.1\transforms\8e4df15485d9d1df1c0656fd5931092d\transformed\recyclerview-1.3.2\res
+com.smarttask.app-appcompat-resources-1.6.1-20 C:\Users\borsh\.gradle\caches\8.11.1\transforms\9e1f08833ec713ac0a4c8beb859d65b9\transformed\appcompat-resources-1.6.1\res
+com.smarttask.app-viewpager2-1.1.0-beta02-21 C:\Users\borsh\.gradle\caches\8.11.1\transforms\a444dc1aa01587c026e9ed38a9813085\transformed\viewpager2-1.1.0-beta02\res
+com.smarttask.app-lifecycle-livedata-ktx-2.7.0-22 C:\Users\borsh\.gradle\caches\8.11.1\transforms\a78691c2202be3234175f1daadbc7048\transformed\lifecycle-livedata-ktx-2.7.0\res
+com.smarttask.app-annotation-experimental-1.4.0-23 C:\Users\borsh\.gradle\caches\8.11.1\transforms\ab164cb7f49074f78dfc4cccbce4a09f\transformed\annotation-experimental-1.4.0\res
+com.smarttask.app-lifecycle-runtime-ktx-2.7.0-24 C:\Users\borsh\.gradle\caches\8.11.1\transforms\b001b6d721c0d27a53f6ae60d6c8061c\transformed\lifecycle-runtime-ktx-2.7.0\res
+com.smarttask.app-lifecycle-viewmodel-ktx-2.7.0-25 C:\Users\borsh\.gradle\caches\8.11.1\transforms\b40e5e725d7bf039c29a750cb242e610\transformed\lifecycle-viewmodel-ktx-2.7.0\res
+com.smarttask.app-lifecycle-runtime-2.7.0-26 C:\Users\borsh\.gradle\caches\8.11.1\transforms\b5bbe855bdde41908a4e85e32a5ce93b\transformed\lifecycle-runtime-2.7.0\res
+com.smarttask.app-lifecycle-viewmodel-savedstate-2.7.0-27 C:\Users\borsh\.gradle\caches\8.11.1\transforms\bc1b8d04f01ffe6665183bd4702ebb76\transformed\lifecycle-viewmodel-savedstate-2.7.0\res
+com.smarttask.app-profileinstaller-1.3.0-28 C:\Users\borsh\.gradle\caches\8.11.1\transforms\c3a544dec1cc402e5843703f9db533c0\transformed\profileinstaller-1.3.0\res
+com.smarttask.app-lifecycle-process-2.7.0-29 C:\Users\borsh\.gradle\caches\8.11.1\transforms\cebf3df9ce7664c1c33aa432042b472d\transformed\lifecycle-process-2.7.0\res
+com.smarttask.app-savedstate-ktx-1.2.1-30 C:\Users\borsh\.gradle\caches\8.11.1\transforms\cf8e7dae59189061ae67f0c0a51dc7c2\transformed\savedstate-ktx-1.2.1\res
+com.smarttask.app-lifecycle-livedata-core-2.7.0-31 C:\Users\borsh\.gradle\caches\8.11.1\transforms\d03b3410f449d6a1a126be045db90058\transformed\lifecycle-livedata-core-2.7.0\res
+com.smarttask.app-lifecycle-livedata-2.7.0-32 C:\Users\borsh\.gradle\caches\8.11.1\transforms\d8080805542ef4b7f8afd66503595081\transformed\lifecycle-livedata-2.7.0\res
+com.smarttask.app-room-runtime-2.6.1-33 C:\Users\borsh\.gradle\caches\8.11.1\transforms\e084b19fbad7cc0263aa2db343ba75bf\transformed\room-runtime-2.6.1\res
+com.smarttask.app-sqlite-2.4.0-34 C:\Users\borsh\.gradle\caches\8.11.1\transforms\e10193ad6fc8448389d7d7ffa07ece8e\transformed\sqlite-2.4.0\res
+com.smarttask.app-transition-1.5.0-35 C:\Users\borsh\.gradle\caches\8.11.1\transforms\e5cc06cc18c57ede403c50e35b82401f\transformed\transition-1.5.0\res
+com.smarttask.app-lifecycle-viewmodel-2.7.0-36 C:\Users\borsh\.gradle\caches\8.11.1\transforms\e7c37e67f7038720ab9e356c49e683f4\transformed\lifecycle-viewmodel-2.7.0\res
+com.smarttask.app-activity-ktx-1.8.2-37 C:\Users\borsh\.gradle\caches\8.11.1\transforms\ef15b7054a00d20392191425a50c6ee2\transformed\activity-ktx-1.8.2\res
+com.smarttask.app-sqlite-framework-2.4.0-38 C:\Users\borsh\.gradle\caches\8.11.1\transforms\f7885cf80b957cd87a675efe25971c37\transformed\sqlite-framework-2.4.0\res
+com.smarttask.app-pngs-39 D:\app development\TaskMate\app\build\generated\res\pngs\release
+com.smarttask.app-resValues-40 D:\app development\TaskMate\app\build\generated\res\resValues\release
+com.smarttask.app-packageReleaseResources-41 D:\app development\TaskMate\app\build\intermediates\incremental\release\packageReleaseResources\merged.dir
+com.smarttask.app-packageReleaseResources-42 D:\app development\TaskMate\app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir
+com.smarttask.app-release-43 D:\app development\TaskMate\app\build\intermediates\merged_res\release\mergeReleaseResources
+com.smarttask.app-main-44 D:\app development\TaskMate\app\src\main\res
+com.smarttask.app-release-45 D:\app development\TaskMate\app\src\release\res

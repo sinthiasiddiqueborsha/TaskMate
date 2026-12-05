@@ -1,0 +1,50 @@
+[
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-mergeDebugResources-42:\\layout\\fragment_history.xml",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\fragment_history.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-mergeDebugResources-42:\\layout\\fragment_search.xml",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\fragment_search.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-mergeDebugResources-42:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-mergeDebugResources-42:\\layout\\fragment_archive.xml",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\fragment_archive.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-mergeDebugResources-42:\\layout\\activity_task_details.xml",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\activity_task_details.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-mergeDebugResources-42:\\layout\\activity_add_task.xml",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\activity_add_task.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-mergeDebugResources-42:\\layout\\item_task.xml",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\item_task.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-mergeDebugResources-42:\\layout\\fragment_settings.xml",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\fragment_settings.xml"
+    },
+    {
+        "merged": "com.smarttask.app-mergeDebugResources-42:/layout/activity_main.xml",
+        "source": "com.smarttask.app-main-45:/layout/activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-mergeDebugResources-42:\\layout\\activity_edit_task.xml",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\activity_edit_task.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-mergeDebugResources-42:\\layout\\dialog_add_task.xml",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\dialog_add_task.xml"
+    },
+    {
+        "merged": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-mergeDebugResources-42:\\layout\\fragment_dashboard.xml",
+        "source": "C:\\Users\\borsh\\.gradle\\daemon\\8.11.1\\com.smarttask.app-main-45:\\layout\\fragment_dashboard.xml"
+    }
+]

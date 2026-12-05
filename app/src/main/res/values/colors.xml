@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SmartTask Palette -->
+    <color name="primary">#4F46E5</color>
+    <color name="primary_variant">#4338CA</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#EEF2FF</color>
+    <color name="on_primary_container">#312E81</color>
+
+    <color name="secondary">#7C3AED</color>
+    <color name="secondary_variant">#6D28D9</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#F5F3FF</color>
+    <color name="on_secondary_container">#4C1D95</color>
+
+    <color name="background">#F8FAFC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F1F5F9</color>
+
+    <color name="main_text">#172033</color>
+    <color name="secondary_text">#64748B</color>
+
+    <color name="card_stroke">#E2E8F0</color>
+
+    <!-- Priority & Status Badges -->
+    <color name="success">#16A34A</color>
+    <color name="warning">#F59E0B</color>
+    <color name="danger">#DC2626</color>
+
+    <color name="priority_high">#DC2626</color>
+    <color name="priority_medium">#F59E0B</color>
+    <color name="priority_low">#16A34A</color>
+
+    <color name="progress_bg">#E2E8F0</color>
+    <color name="card_hero_bg">#EEF2FF</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

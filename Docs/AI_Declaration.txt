@@ -4,8 +4,8 @@
 
 Name: Sinthia Siddique Borsha
 Student ID: 22301041
-Assignment: Milestone1 and 2
-Date: 05/12/2026
+Assignment: Final Project
+Date: 12/12/2026
 
 ------------------------------------------------------------
 1. AI TOOLS USED (check all that apply)
@@ -60,6 +60,6 @@ I declare that:
 - I take full responsibility for my submission
 
 Signature: Borsha
-Date: 05/12/2026
+Date: 12/12/2026
 
 ============================================================

@@ -74,6 +74,9 @@ interface TaskDao {
     @Query("SELECT * FROM tasks WHERE is_archived = 0 ORDER BY is_done ASC, is_pinned DESC, priority DESC, position ASC, created_at DESC")
     fun getAllActiveTasks(): Flow<List<TaskEntity>>
 
+    @Query("SELECT * FROM tasks WHERE is_archived = 0 AND is_done = 0")
+    suspend fun getAllActiveTasksDirect(): List<TaskEntity>
+
     @Query("UPDATE tasks SET is_done = :isDone, completed_at = :completedAt, updated_at = :updatedAt WHERE id = :id")
     suspend fun updateTaskStatus(id: Int, isDone: Boolean, completedAt: Long?, updatedAt: Long = System.currentTimeMillis())
 

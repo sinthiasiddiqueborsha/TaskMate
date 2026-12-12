@@ -4,6 +4,7 @@ package com.smarttask.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -22,6 +23,9 @@ import java.lang.String;
 public final class ItemTaskBinding implements ViewBinding {
   @NonNull
   private final MaterialCardView rootView;
+
+  @NonNull
+  public final ImageButton btnArchiveTask;
 
   @NonNull
   public final MaterialCardView cardTask;
@@ -53,12 +57,13 @@ public final class ItemTaskBinding implements ViewBinding {
   @NonNull
   public final TextView tvTitle;
 
-  private ItemTaskBinding(@NonNull MaterialCardView rootView, @NonNull MaterialCardView cardTask,
-      @NonNull MaterialCheckBox cbIsDone, @NonNull Chip chipCategory, @NonNull Chip chipPriority,
-      @NonNull ImageView ivDragHandle, @NonNull LinearLayout layoutContent,
-      @NonNull View priorityIndicator, @NonNull TextView tvDueDate, @NonNull TextView tvNote,
-      @NonNull TextView tvTitle) {
+  private ItemTaskBinding(@NonNull MaterialCardView rootView, @NonNull ImageButton btnArchiveTask,
+      @NonNull MaterialCardView cardTask, @NonNull MaterialCheckBox cbIsDone,
+      @NonNull Chip chipCategory, @NonNull Chip chipPriority, @NonNull ImageView ivDragHandle,
+      @NonNull LinearLayout layoutContent, @NonNull View priorityIndicator,
+      @NonNull TextView tvDueDate, @NonNull TextView tvNote, @NonNull TextView tvTitle) {
     this.rootView = rootView;
+    this.btnArchiveTask = btnArchiveTask;
     this.cardTask = cardTask;
     this.cbIsDone = cbIsDone;
     this.chipCategory = chipCategory;
@@ -98,6 +103,12 @@ public final class ItemTaskBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnArchiveTask;
+      ImageButton btnArchiveTask = ViewBindings.findChildViewById(rootView, id);
+      if (btnArchiveTask == null) {
+        break missingId;
+      }
+
       MaterialCardView cardTask = (MaterialCardView) rootView;
 
       id = R.id.cbIsDone;
@@ -154,8 +165,9 @@ public final class ItemTaskBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ItemTaskBinding((MaterialCardView) rootView, cardTask, cbIsDone, chipCategory,
-          chipPriority, ivDragHandle, layoutContent, priorityIndicator, tvDueDate, tvNote, tvTitle);
+      return new ItemTaskBinding((MaterialCardView) rootView, btnArchiveTask, cardTask, cbIsDone,
+          chipCategory, chipPriority, ivDragHandle, layoutContent, priorityIndicator, tvDueDate,
+          tvNote, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

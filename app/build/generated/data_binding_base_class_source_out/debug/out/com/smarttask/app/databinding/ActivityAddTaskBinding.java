@@ -17,6 +17,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 import com.smarttask.app.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -34,6 +35,12 @@ public final class ActivityAddTaskBinding implements ViewBinding {
 
   @NonNull
   public final MaterialButton btnSaveTask;
+
+  @NonNull
+  public final MaterialButton btnSelectLocation;
+
+  @NonNull
+  public final MaterialButton btnSuggestBestTime;
 
   @NonNull
   public final Chip chipCatHealth;
@@ -54,7 +61,46 @@ public final class ActivityAddTaskBinding implements ViewBinding {
   public final Chip chipCatWork;
 
   @NonNull
+  public final Chip chipDateNextWeek;
+
+  @NonNull
+  public final Chip chipDateToday;
+
+  @NonNull
+  public final Chip chipDateTomorrow;
+
+  @NonNull
   public final ChipGroup chipGroupCategories;
+
+  @NonNull
+  public final ChipGroup chipGroupQuickDates;
+
+  @NonNull
+  public final ChipGroup chipGroupRepeat;
+
+  @NonNull
+  public final Chip chipLocationPreview;
+
+  @NonNull
+  public final Chip chipRepeatDaily;
+
+  @NonNull
+  public final Chip chipRepeatMonthly;
+
+  @NonNull
+  public final Chip chipRepeatNone;
+
+  @NonNull
+  public final Chip chipRepeatWeekly;
+
+  @NonNull
+  public final Chip chipSmartPrioritySuggestion;
+
+  @NonNull
+  public final TextInputEditText etAlarmLeadMins;
+
+  @NonNull
+  public final TextInputEditText etAlarmRepeatMins;
 
   @NonNull
   public final TextInputEditText etCategory;
@@ -64,6 +110,9 @@ public final class ActivityAddTaskBinding implements ViewBinding {
 
   @NonNull
   public final TextInputEditText etNote;
+
+  @NonNull
+  public final TextInputEditText etSnoozeMins;
 
   @NonNull
   public final TextInputEditText etTitle;
@@ -81,6 +130,9 @@ public final class ActivityAddTaskBinding implements ViewBinding {
   public final RadioGroup rgPriority;
 
   @NonNull
+  public final TextInputLayout tilTitle;
+
+  @NonNull
   public final MaterialToolbar toolbar;
 
   @NonNull
@@ -88,33 +140,58 @@ public final class ActivityAddTaskBinding implements ViewBinding {
 
   private ActivityAddTaskBinding(@NonNull LinearLayout rootView,
       @NonNull MaterialButton btnPickDueDate, @NonNull MaterialButton btnPickDueTime,
-      @NonNull MaterialButton btnSaveTask, @NonNull Chip chipCatHealth, @NonNull Chip chipCatOther,
-      @NonNull Chip chipCatPersonal, @NonNull Chip chipCatShopping, @NonNull Chip chipCatStudy,
-      @NonNull Chip chipCatWork, @NonNull ChipGroup chipGroupCategories,
+      @NonNull MaterialButton btnSaveTask, @NonNull MaterialButton btnSelectLocation,
+      @NonNull MaterialButton btnSuggestBestTime, @NonNull Chip chipCatHealth,
+      @NonNull Chip chipCatOther, @NonNull Chip chipCatPersonal, @NonNull Chip chipCatShopping,
+      @NonNull Chip chipCatStudy, @NonNull Chip chipCatWork, @NonNull Chip chipDateNextWeek,
+      @NonNull Chip chipDateToday, @NonNull Chip chipDateTomorrow,
+      @NonNull ChipGroup chipGroupCategories, @NonNull ChipGroup chipGroupQuickDates,
+      @NonNull ChipGroup chipGroupRepeat, @NonNull Chip chipLocationPreview,
+      @NonNull Chip chipRepeatDaily, @NonNull Chip chipRepeatMonthly, @NonNull Chip chipRepeatNone,
+      @NonNull Chip chipRepeatWeekly, @NonNull Chip chipSmartPrioritySuggestion,
+      @NonNull TextInputEditText etAlarmLeadMins, @NonNull TextInputEditText etAlarmRepeatMins,
       @NonNull TextInputEditText etCategory, @NonNull TextInputEditText etEstimatedMinutes,
-      @NonNull TextInputEditText etNote, @NonNull TextInputEditText etTitle,
-      @NonNull RadioButton rbPriorityHigh, @NonNull RadioButton rbPriorityLow,
-      @NonNull RadioButton rbPriorityMedium, @NonNull RadioGroup rgPriority,
+      @NonNull TextInputEditText etNote, @NonNull TextInputEditText etSnoozeMins,
+      @NonNull TextInputEditText etTitle, @NonNull RadioButton rbPriorityHigh,
+      @NonNull RadioButton rbPriorityLow, @NonNull RadioButton rbPriorityMedium,
+      @NonNull RadioGroup rgPriority, @NonNull TextInputLayout tilTitle,
       @NonNull MaterialToolbar toolbar, @NonNull TextView tvSelectedDateTime) {
     this.rootView = rootView;
     this.btnPickDueDate = btnPickDueDate;
     this.btnPickDueTime = btnPickDueTime;
     this.btnSaveTask = btnSaveTask;
+    this.btnSelectLocation = btnSelectLocation;
+    this.btnSuggestBestTime = btnSuggestBestTime;
     this.chipCatHealth = chipCatHealth;
     this.chipCatOther = chipCatOther;
     this.chipCatPersonal = chipCatPersonal;
     this.chipCatShopping = chipCatShopping;
     this.chipCatStudy = chipCatStudy;
     this.chipCatWork = chipCatWork;
+    this.chipDateNextWeek = chipDateNextWeek;
+    this.chipDateToday = chipDateToday;
+    this.chipDateTomorrow = chipDateTomorrow;
     this.chipGroupCategories = chipGroupCategories;
+    this.chipGroupQuickDates = chipGroupQuickDates;
+    this.chipGroupRepeat = chipGroupRepeat;
+    this.chipLocationPreview = chipLocationPreview;
+    this.chipRepeatDaily = chipRepeatDaily;
+    this.chipRepeatMonthly = chipRepeatMonthly;
+    this.chipRepeatNone = chipRepeatNone;
+    this.chipRepeatWeekly = chipRepeatWeekly;
+    this.chipSmartPrioritySuggestion = chipSmartPrioritySuggestion;
+    this.etAlarmLeadMins = etAlarmLeadMins;
+    this.etAlarmRepeatMins = etAlarmRepeatMins;
     this.etCategory = etCategory;
     this.etEstimatedMinutes = etEstimatedMinutes;
     this.etNote = etNote;
+    this.etSnoozeMins = etSnoozeMins;
     this.etTitle = etTitle;
     this.rbPriorityHigh = rbPriorityHigh;
     this.rbPriorityLow = rbPriorityLow;
     this.rbPriorityMedium = rbPriorityMedium;
     this.rgPriority = rgPriority;
+    this.tilTitle = tilTitle;
     this.toolbar = toolbar;
     this.tvSelectedDateTime = tvSelectedDateTime;
   }
@@ -164,6 +241,18 @@ public final class ActivityAddTaskBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnSelectLocation;
+      MaterialButton btnSelectLocation = ViewBindings.findChildViewById(rootView, id);
+      if (btnSelectLocation == null) {
+        break missingId;
+      }
+
+      id = R.id.btnSuggestBestTime;
+      MaterialButton btnSuggestBestTime = ViewBindings.findChildViewById(rootView, id);
+      if (btnSuggestBestTime == null) {
+        break missingId;
+      }
+
       id = R.id.chipCatHealth;
       Chip chipCatHealth = ViewBindings.findChildViewById(rootView, id);
       if (chipCatHealth == null) {
@@ -200,9 +289,87 @@ public final class ActivityAddTaskBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.chipDateNextWeek;
+      Chip chipDateNextWeek = ViewBindings.findChildViewById(rootView, id);
+      if (chipDateNextWeek == null) {
+        break missingId;
+      }
+
+      id = R.id.chipDateToday;
+      Chip chipDateToday = ViewBindings.findChildViewById(rootView, id);
+      if (chipDateToday == null) {
+        break missingId;
+      }
+
+      id = R.id.chipDateTomorrow;
+      Chip chipDateTomorrow = ViewBindings.findChildViewById(rootView, id);
+      if (chipDateTomorrow == null) {
+        break missingId;
+      }
+
       id = R.id.chipGroupCategories;
       ChipGroup chipGroupCategories = ViewBindings.findChildViewById(rootView, id);
       if (chipGroupCategories == null) {
+        break missingId;
+      }
+
+      id = R.id.chipGroupQuickDates;
+      ChipGroup chipGroupQuickDates = ViewBindings.findChildViewById(rootView, id);
+      if (chipGroupQuickDates == null) {
+        break missingId;
+      }
+
+      id = R.id.chipGroupRepeat;
+      ChipGroup chipGroupRepeat = ViewBindings.findChildViewById(rootView, id);
+      if (chipGroupRepeat == null) {
+        break missingId;
+      }
+
+      id = R.id.chipLocationPreview;
+      Chip chipLocationPreview = ViewBindings.findChildViewById(rootView, id);
+      if (chipLocationPreview == null) {
+        break missingId;
+      }
+
+      id = R.id.chipRepeatDaily;
+      Chip chipRepeatDaily = ViewBindings.findChildViewById(rootView, id);
+      if (chipRepeatDaily == null) {
+        break missingId;
+      }
+
+      id = R.id.chipRepeatMonthly;
+      Chip chipRepeatMonthly = ViewBindings.findChildViewById(rootView, id);
+      if (chipRepeatMonthly == null) {
+        break missingId;
+      }
+
+      id = R.id.chipRepeatNone;
+      Chip chipRepeatNone = ViewBindings.findChildViewById(rootView, id);
+      if (chipRepeatNone == null) {
+        break missingId;
+      }
+
+      id = R.id.chipRepeatWeekly;
+      Chip chipRepeatWeekly = ViewBindings.findChildViewById(rootView, id);
+      if (chipRepeatWeekly == null) {
+        break missingId;
+      }
+
+      id = R.id.chipSmartPrioritySuggestion;
+      Chip chipSmartPrioritySuggestion = ViewBindings.findChildViewById(rootView, id);
+      if (chipSmartPrioritySuggestion == null) {
+        break missingId;
+      }
+
+      id = R.id.etAlarmLeadMins;
+      TextInputEditText etAlarmLeadMins = ViewBindings.findChildViewById(rootView, id);
+      if (etAlarmLeadMins == null) {
+        break missingId;
+      }
+
+      id = R.id.etAlarmRepeatMins;
+      TextInputEditText etAlarmRepeatMins = ViewBindings.findChildViewById(rootView, id);
+      if (etAlarmRepeatMins == null) {
         break missingId;
       }
 
@@ -221,6 +388,12 @@ public final class ActivityAddTaskBinding implements ViewBinding {
       id = R.id.etNote;
       TextInputEditText etNote = ViewBindings.findChildViewById(rootView, id);
       if (etNote == null) {
+        break missingId;
+      }
+
+      id = R.id.etSnoozeMins;
+      TextInputEditText etSnoozeMins = ViewBindings.findChildViewById(rootView, id);
+      if (etSnoozeMins == null) {
         break missingId;
       }
 
@@ -254,6 +427,12 @@ public final class ActivityAddTaskBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tilTitle;
+      TextInputLayout tilTitle = ViewBindings.findChildViewById(rootView, id);
+      if (tilTitle == null) {
+        break missingId;
+      }
+
       id = R.id.toolbar;
       MaterialToolbar toolbar = ViewBindings.findChildViewById(rootView, id);
       if (toolbar == null) {
@@ -267,9 +446,13 @@ public final class ActivityAddTaskBinding implements ViewBinding {
       }
 
       return new ActivityAddTaskBinding((LinearLayout) rootView, btnPickDueDate, btnPickDueTime,
-          btnSaveTask, chipCatHealth, chipCatOther, chipCatPersonal, chipCatShopping, chipCatStudy,
-          chipCatWork, chipGroupCategories, etCategory, etEstimatedMinutes, etNote, etTitle,
-          rbPriorityHigh, rbPriorityLow, rbPriorityMedium, rgPriority, toolbar, tvSelectedDateTime);
+          btnSaveTask, btnSelectLocation, btnSuggestBestTime, chipCatHealth, chipCatOther,
+          chipCatPersonal, chipCatShopping, chipCatStudy, chipCatWork, chipDateNextWeek,
+          chipDateToday, chipDateTomorrow, chipGroupCategories, chipGroupQuickDates,
+          chipGroupRepeat, chipLocationPreview, chipRepeatDaily, chipRepeatMonthly, chipRepeatNone,
+          chipRepeatWeekly, chipSmartPrioritySuggestion, etAlarmLeadMins, etAlarmRepeatMins,
+          etCategory, etEstimatedMinutes, etNote, etSnoozeMins, etTitle, rbPriorityHigh,
+          rbPriorityLow, rbPriorityMedium, rgPriority, tilTitle, toolbar, tvSelectedDateTime);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -5,12 +5,14 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.smarttask.app.R;
@@ -21,6 +23,12 @@ import java.lang.String;
 public final class FragmentSearchBinding implements ViewBinding {
   @NonNull
   private final LinearLayout rootView;
+
+  @NonNull
+  public final ImageButton btnClearSearch;
+
+  @NonNull
+  public final MaterialButton btnResetFilters;
 
   @NonNull
   public final ChipGroup chipGroupSearchFilters;
@@ -46,12 +54,15 @@ public final class FragmentSearchBinding implements ViewBinding {
   @NonNull
   public final RecyclerView rvSearchResults;
 
-  private FragmentSearchBinding(@NonNull LinearLayout rootView,
-      @NonNull ChipGroup chipGroupSearchFilters, @NonNull Chip chipSearchAll,
-      @NonNull Chip chipSearchHighPriority, @NonNull Chip chipSearchLowPriority,
-      @NonNull Chip chipSearchMediumPriority, @NonNull EditText etSearchQuery,
-      @NonNull LinearLayout layoutEmptySearchState, @NonNull RecyclerView rvSearchResults) {
+  private FragmentSearchBinding(@NonNull LinearLayout rootView, @NonNull ImageButton btnClearSearch,
+      @NonNull MaterialButton btnResetFilters, @NonNull ChipGroup chipGroupSearchFilters,
+      @NonNull Chip chipSearchAll, @NonNull Chip chipSearchHighPriority,
+      @NonNull Chip chipSearchLowPriority, @NonNull Chip chipSearchMediumPriority,
+      @NonNull EditText etSearchQuery, @NonNull LinearLayout layoutEmptySearchState,
+      @NonNull RecyclerView rvSearchResults) {
     this.rootView = rootView;
+    this.btnClearSearch = btnClearSearch;
+    this.btnResetFilters = btnResetFilters;
     this.chipGroupSearchFilters = chipGroupSearchFilters;
     this.chipSearchAll = chipSearchAll;
     this.chipSearchHighPriority = chipSearchHighPriority;
@@ -89,6 +100,18 @@ public final class FragmentSearchBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnClearSearch;
+      ImageButton btnClearSearch = ViewBindings.findChildViewById(rootView, id);
+      if (btnClearSearch == null) {
+        break missingId;
+      }
+
+      id = R.id.btnResetFilters;
+      MaterialButton btnResetFilters = ViewBindings.findChildViewById(rootView, id);
+      if (btnResetFilters == null) {
+        break missingId;
+      }
+
       id = R.id.chipGroupSearchFilters;
       ChipGroup chipGroupSearchFilters = ViewBindings.findChildViewById(rootView, id);
       if (chipGroupSearchFilters == null) {
@@ -137,9 +160,9 @@ public final class FragmentSearchBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentSearchBinding((LinearLayout) rootView, chipGroupSearchFilters,
-          chipSearchAll, chipSearchHighPriority, chipSearchLowPriority, chipSearchMediumPriority,
-          etSearchQuery, layoutEmptySearchState, rvSearchResults);
+      return new FragmentSearchBinding((LinearLayout) rootView, btnClearSearch, btnResetFilters,
+          chipGroupSearchFilters, chipSearchAll, chipSearchHighPriority, chipSearchLowPriority,
+          chipSearchMediumPriority, etSearchQuery, layoutEmptySearchState, rvSearchResults);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

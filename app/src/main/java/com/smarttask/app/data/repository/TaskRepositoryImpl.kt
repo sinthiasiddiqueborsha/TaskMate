@@ -1,7 +1,13 @@
 package com.smarttask.app.data.repository
 
+import com.smarttask.app.data.local.CategoryDao
+import com.smarttask.app.data.local.CategoryEntity
+import com.smarttask.app.data.local.SubtaskDao
+import com.smarttask.app.data.local.SubtaskEntity
 import com.smarttask.app.data.local.TaskDao
 import com.smarttask.app.data.local.TaskEntity
+import com.smarttask.app.data.local.TaskReminderDao
+import com.smarttask.app.data.local.TaskReminderEntity
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -9,6 +15,9 @@ import kotlinx.coroutines.withContext
 
 class TaskRepositoryImpl(
     private val taskDao: TaskDao,
+    private val subtaskDao: SubtaskDao,
+    private val categoryDao: CategoryDao,
+    private val reminderDao: TaskReminderDao,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : TaskRepository {
 
@@ -73,5 +82,62 @@ class TaskRepositoryImpl(
 
     override suspend fun deleteAllTasks() = withContext(ioDispatcher) {
         taskDao.deleteAllTasks()
+    }
+
+    // Subtasks
+    override fun getSubtasksForTask(taskId: Int): Flow<List<SubtaskEntity>> = subtaskDao.getSubtasksForTask(taskId)
+
+    override suspend fun getSubtasksForTaskDirect(taskId: Int): List<SubtaskEntity> = withContext(ioDispatcher) {
+        subtaskDao.getSubtasksForTaskDirect(taskId)
+    }
+
+    override suspend fun insertSubtask(subtask: SubtaskEntity): Long = withContext(ioDispatcher) {
+        subtaskDao.insertSubtask(subtask)
+    }
+
+    override suspend fun updateSubtask(subtask: SubtaskEntity) = withContext(ioDispatcher) {
+        subtaskDao.updateSubtask(subtask)
+    }
+
+    override suspend fun deleteSubtask(subtask: SubtaskEntity) = withContext(ioDispatcher) {
+        subtaskDao.deleteSubtask(subtask)
+    }
+
+    override suspend fun toggleSubtaskCompleted(subtask: SubtaskEntity) = withContext(ioDispatcher) {
+        subtaskDao.updateSubtaskStatus(subtask.id, !subtask.isCompleted)
+    }
+
+    // Custom Categories
+    override fun getAllCustomCategories(): Flow<List<CategoryEntity>> = categoryDao.getAllCategories()
+
+    override suspend fun getAllCustomCategoriesDirect(): List<CategoryEntity> = withContext(ioDispatcher) {
+        categoryDao.getAllCategoriesDirect()
+    }
+
+    override suspend fun insertCategory(category: CategoryEntity): Long = withContext(ioDispatcher) {
+        categoryDao.insertCategory(category)
+    }
+
+    override suspend fun updateCategory(category: CategoryEntity) = withContext(ioDispatcher) {
+        categoryDao.updateCategory(category)
+    }
+
+    override suspend fun deleteCategory(category: CategoryEntity) = withContext(ioDispatcher) {
+        categoryDao.deleteCategory(category)
+    }
+
+    // Multiple Reminders
+    override fun getRemindersForTask(taskId: Int): Flow<List<TaskReminderEntity>> = reminderDao.getRemindersForTask(taskId)
+
+    override suspend fun getRemindersForTaskDirect(taskId: Int): List<TaskReminderEntity> = withContext(ioDispatcher) {
+        reminderDao.getRemindersForTaskDirect(taskId)
+    }
+
+    override suspend fun insertReminder(reminder: TaskReminderEntity): Long = withContext(ioDispatcher) {
+        reminderDao.insertReminder(reminder)
+    }
+
+    override suspend fun deleteReminder(reminder: TaskReminderEntity) = withContext(ioDispatcher) {
+        reminderDao.deleteReminder(reminder)
     }
 }

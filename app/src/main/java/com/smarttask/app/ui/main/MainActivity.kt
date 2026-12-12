@@ -1,12 +1,21 @@
 package com.smarttask.app.ui.main
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.smarttask.app.R
+import com.smarttask.app.data.notification.NotificationHelper
 import com.smarttask.app.databinding.ActivityMainBinding
 import com.smarttask.app.ui.archive.ArchiveFragment
+import com.smarttask.app.ui.calendar.CalendarActivity
 import com.smarttask.app.ui.history.TaskHistoryFragment
 import com.smarttask.app.ui.search.SearchFilterFragment
 import com.smarttask.app.ui.settings.SettingsFragment
@@ -23,23 +32,44 @@ class MainActivity : AppCompatActivity() {
 
         setSupportActionBar(binding.toolbar)
 
-        if (savedInstanceState == null) {
-            loadFragment(DashboardFragment())
-        }
+        NotificationHelper.createNotificationChannels(this)
+        requestNotificationPermission()
 
-        setupToolbarMenu()
         setupBottomNavigation()
+
+        if (savedInstanceState == null) {
+            binding.bottomNavigation.selectedItemId = R.id.nav_dashboard
+        }
     }
 
-    private fun setupToolbarMenu() {
-        binding.toolbar.setOnMenuItemClickListener { item ->
-            when (item.itemId) {
-                R.id.action_add_task -> {
-                    startActivity(Intent(this, AddTaskActivity::class.java))
-                    true
-                }
-                else -> false
+    private fun requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    1001
+                )
             }
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.toolbar_menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_calendar -> {
+                startActivity(Intent(this, CalendarActivity::class.java))
+                true
+            }
+            R.id.action_add_task -> {
+                startActivity(Intent(this, AddTaskActivity::class.java))
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
         }
     }
 

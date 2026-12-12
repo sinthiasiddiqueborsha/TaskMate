@@ -5,14 +5,18 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.Chip;
+import com.google.android.material.textfield.TextInputEditText;
 import com.smarttask.app.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -23,16 +27,37 @@ public final class ActivityTaskDetailsBinding implements ViewBinding {
   private final LinearLayout rootView;
 
   @NonNull
+  public final MaterialButton btnAddSubtask;
+
+  @NonNull
   public final MaterialButton btnEdit;
 
   @NonNull
+  public final MaterialButton btnOpenDirections;
+
+  @NonNull
   public final MaterialButton btnToggleDone;
+
+  @NonNull
+  public final MaterialCardView cardLocation;
 
   @NonNull
   public final Chip chipCategory;
 
   @NonNull
   public final Chip chipPriority;
+
+  @NonNull
+  public final Chip chipStatus;
+
+  @NonNull
+  public final TextInputEditText etNewSubtaskTitle;
+
+  @NonNull
+  public final RecyclerView rvSubtasks;
+
+  @NonNull
+  public final ProgressBar subtaskProgressBar;
 
   @NonNull
   public final MaterialToolbar toolbar;
@@ -47,30 +72,46 @@ public final class ActivityTaskDetailsBinding implements ViewBinding {
   public final TextView tvDueDate;
 
   @NonNull
+  public final TextView tvLocationName;
+
+  @NonNull
   public final TextView tvNote;
 
   @NonNull
-  public final TextView tvStatusBadge;
+  public final TextView tvSubtaskProgressText;
 
   @NonNull
   public final TextView tvTitle;
 
   private ActivityTaskDetailsBinding(@NonNull LinearLayout rootView,
-      @NonNull MaterialButton btnEdit, @NonNull MaterialButton btnToggleDone,
-      @NonNull Chip chipCategory, @NonNull Chip chipPriority, @NonNull MaterialToolbar toolbar,
+      @NonNull MaterialButton btnAddSubtask, @NonNull MaterialButton btnEdit,
+      @NonNull MaterialButton btnOpenDirections, @NonNull MaterialButton btnToggleDone,
+      @NonNull MaterialCardView cardLocation, @NonNull Chip chipCategory,
+      @NonNull Chip chipPriority, @NonNull Chip chipStatus,
+      @NonNull TextInputEditText etNewSubtaskTitle, @NonNull RecyclerView rvSubtasks,
+      @NonNull ProgressBar subtaskProgressBar, @NonNull MaterialToolbar toolbar,
       @NonNull TextView tvCompletedAt, @NonNull TextView tvCreatedAt, @NonNull TextView tvDueDate,
-      @NonNull TextView tvNote, @NonNull TextView tvStatusBadge, @NonNull TextView tvTitle) {
+      @NonNull TextView tvLocationName, @NonNull TextView tvNote,
+      @NonNull TextView tvSubtaskProgressText, @NonNull TextView tvTitle) {
     this.rootView = rootView;
+    this.btnAddSubtask = btnAddSubtask;
     this.btnEdit = btnEdit;
+    this.btnOpenDirections = btnOpenDirections;
     this.btnToggleDone = btnToggleDone;
+    this.cardLocation = cardLocation;
     this.chipCategory = chipCategory;
     this.chipPriority = chipPriority;
+    this.chipStatus = chipStatus;
+    this.etNewSubtaskTitle = etNewSubtaskTitle;
+    this.rvSubtasks = rvSubtasks;
+    this.subtaskProgressBar = subtaskProgressBar;
     this.toolbar = toolbar;
     this.tvCompletedAt = tvCompletedAt;
     this.tvCreatedAt = tvCreatedAt;
     this.tvDueDate = tvDueDate;
+    this.tvLocationName = tvLocationName;
     this.tvNote = tvNote;
-    this.tvStatusBadge = tvStatusBadge;
+    this.tvSubtaskProgressText = tvSubtaskProgressText;
     this.tvTitle = tvTitle;
   }
 
@@ -101,15 +142,33 @@ public final class ActivityTaskDetailsBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnAddSubtask;
+      MaterialButton btnAddSubtask = ViewBindings.findChildViewById(rootView, id);
+      if (btnAddSubtask == null) {
+        break missingId;
+      }
+
       id = R.id.btnEdit;
       MaterialButton btnEdit = ViewBindings.findChildViewById(rootView, id);
       if (btnEdit == null) {
         break missingId;
       }
 
+      id = R.id.btnOpenDirections;
+      MaterialButton btnOpenDirections = ViewBindings.findChildViewById(rootView, id);
+      if (btnOpenDirections == null) {
+        break missingId;
+      }
+
       id = R.id.btnToggleDone;
       MaterialButton btnToggleDone = ViewBindings.findChildViewById(rootView, id);
       if (btnToggleDone == null) {
+        break missingId;
+      }
+
+      id = R.id.cardLocation;
+      MaterialCardView cardLocation = ViewBindings.findChildViewById(rootView, id);
+      if (cardLocation == null) {
         break missingId;
       }
 
@@ -122,6 +181,30 @@ public final class ActivityTaskDetailsBinding implements ViewBinding {
       id = R.id.chipPriority;
       Chip chipPriority = ViewBindings.findChildViewById(rootView, id);
       if (chipPriority == null) {
+        break missingId;
+      }
+
+      id = R.id.chipStatus;
+      Chip chipStatus = ViewBindings.findChildViewById(rootView, id);
+      if (chipStatus == null) {
+        break missingId;
+      }
+
+      id = R.id.etNewSubtaskTitle;
+      TextInputEditText etNewSubtaskTitle = ViewBindings.findChildViewById(rootView, id);
+      if (etNewSubtaskTitle == null) {
+        break missingId;
+      }
+
+      id = R.id.rvSubtasks;
+      RecyclerView rvSubtasks = ViewBindings.findChildViewById(rootView, id);
+      if (rvSubtasks == null) {
+        break missingId;
+      }
+
+      id = R.id.subtaskProgressBar;
+      ProgressBar subtaskProgressBar = ViewBindings.findChildViewById(rootView, id);
+      if (subtaskProgressBar == null) {
         break missingId;
       }
 
@@ -149,15 +232,21 @@ public final class ActivityTaskDetailsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvLocationName;
+      TextView tvLocationName = ViewBindings.findChildViewById(rootView, id);
+      if (tvLocationName == null) {
+        break missingId;
+      }
+
       id = R.id.tvNote;
       TextView tvNote = ViewBindings.findChildViewById(rootView, id);
       if (tvNote == null) {
         break missingId;
       }
 
-      id = R.id.tvStatusBadge;
-      TextView tvStatusBadge = ViewBindings.findChildViewById(rootView, id);
-      if (tvStatusBadge == null) {
+      id = R.id.tvSubtaskProgressText;
+      TextView tvSubtaskProgressText = ViewBindings.findChildViewById(rootView, id);
+      if (tvSubtaskProgressText == null) {
         break missingId;
       }
 
@@ -167,9 +256,10 @@ public final class ActivityTaskDetailsBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityTaskDetailsBinding((LinearLayout) rootView, btnEdit, btnToggleDone,
-          chipCategory, chipPriority, toolbar, tvCompletedAt, tvCreatedAt, tvDueDate, tvNote,
-          tvStatusBadge, tvTitle);
+      return new ActivityTaskDetailsBinding((LinearLayout) rootView, btnAddSubtask, btnEdit,
+          btnOpenDirections, btnToggleDone, cardLocation, chipCategory, chipPriority, chipStatus,
+          etNewSubtaskTitle, rvSubtasks, subtaskProgressBar, toolbar, tvCompletedAt, tvCreatedAt,
+          tvDueDate, tvLocationName, tvNote, tvSubtaskProgressText, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

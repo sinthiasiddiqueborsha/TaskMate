@@ -11,8 +11,11 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
+        android:background="@color/primary"
         app:navigationIcon="@android:drawable/ic_menu_close_clear_cancel"
-        app:title="@string/edit_task_title" />
+        app:navigationIconTint="@color/white"
+        app:title="@string/edit_task_title"
+        app:titleTextColor="@color/white" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -27,6 +30,7 @@
 
             <!-- Title Input -->
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilTitle"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

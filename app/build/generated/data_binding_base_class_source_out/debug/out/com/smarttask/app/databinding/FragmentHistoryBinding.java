@@ -25,6 +25,12 @@ public final class FragmentHistoryBinding implements ViewBinding {
   public final MaterialButton btnClearHistory;
 
   @NonNull
+  public final MaterialButton btnExportCsv;
+
+  @NonNull
+  public final MaterialButton btnExportPdf;
+
+  @NonNull
   public final LinearLayout layoutEmptyState;
 
   @NonNull
@@ -37,11 +43,14 @@ public final class FragmentHistoryBinding implements ViewBinding {
   public final TextView tvHistoryCompletedCount;
 
   private FragmentHistoryBinding(@NonNull LinearLayout rootView,
-      @NonNull MaterialButton btnClearHistory, @NonNull LinearLayout layoutEmptyState,
+      @NonNull MaterialButton btnClearHistory, @NonNull MaterialButton btnExportCsv,
+      @NonNull MaterialButton btnExportPdf, @NonNull LinearLayout layoutEmptyState,
       @NonNull RecyclerView rvHistoryTasks, @NonNull TextView tvCompletionRate,
       @NonNull TextView tvHistoryCompletedCount) {
     this.rootView = rootView;
     this.btnClearHistory = btnClearHistory;
+    this.btnExportCsv = btnExportCsv;
+    this.btnExportPdf = btnExportPdf;
     this.layoutEmptyState = layoutEmptyState;
     this.rvHistoryTasks = rvHistoryTasks;
     this.tvCompletionRate = tvCompletionRate;
@@ -81,6 +90,18 @@ public final class FragmentHistoryBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnExportCsv;
+      MaterialButton btnExportCsv = ViewBindings.findChildViewById(rootView, id);
+      if (btnExportCsv == null) {
+        break missingId;
+      }
+
+      id = R.id.btnExportPdf;
+      MaterialButton btnExportPdf = ViewBindings.findChildViewById(rootView, id);
+      if (btnExportPdf == null) {
+        break missingId;
+      }
+
       id = R.id.layoutEmptyState;
       LinearLayout layoutEmptyState = ViewBindings.findChildViewById(rootView, id);
       if (layoutEmptyState == null) {
@@ -105,8 +126,9 @@ public final class FragmentHistoryBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentHistoryBinding((LinearLayout) rootView, btnClearHistory, layoutEmptyState,
-          rvHistoryTasks, tvCompletionRate, tvHistoryCompletedCount);
+      return new FragmentHistoryBinding((LinearLayout) rootView, btnClearHistory, btnExportCsv,
+          btnExportPdf, layoutEmptyState, rvHistoryTasks, tvCompletionRate,
+          tvHistoryCompletedCount);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

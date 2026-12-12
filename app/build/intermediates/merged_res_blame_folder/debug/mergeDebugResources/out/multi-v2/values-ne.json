@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.smarttask.app-mergeDebugResources-41:/values-ne/values-ne.xml",
+            "outputFile": "com.smarttask.app-mergeDebugResources-42:/values-ne/values-ne.xml",
             "map": [
                 {
                     "source": "C:\\Users\\borsh\\.gradle\\caches\\8.11.1\\transforms\\604bd838405e965a2e2befc947d978f9\\transformed\\core-1.13.0\\res\\values-ne\\values-ne.xml",

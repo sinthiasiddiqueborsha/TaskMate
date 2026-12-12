@@ -8,15 +8,39 @@
         android:minSdkVersion="24"
         android:targetSdkVersion="34" />
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <permission
         android:name="com.smarttask.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
 
     <uses-permission android:name="com.smarttask.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+
+    <supports-screens
+        android:anyDensity="true"
+        android:largeScreens="true"
+        android:normalScreens="true" />
+
+    <uses-feature
+        android:name="android.hardware.location.network"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false" />
 
     <application
         android:name="com.smarttask.app.SmartTaskApplication"
@@ -28,7 +52,6 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:testOnly="true"
         android:theme="@style/Theme.SmartTask" >
         <activity
             android:name="com.smarttask.app.ui.main.MainActivity"
@@ -41,6 +64,15 @@
             </intent-filter>
         </activity>
         <activity
+            android:name="com.smarttask.app.ui.calendar.CalendarActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.smarttask.app.ui.focus.FocusActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.smarttask.app.ui.location.LocationPickerActivity"
+            android:exported="false" />
+        <activity
             android:name="com.smarttask.app.ui.task.AddTaskActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -52,6 +84,27 @@
             android:name="com.smarttask.app.ui.task.TaskDetailsActivity"
             android:exported="false" />
 
+        <service
+            android:name="com.smarttask.app.data.notification.StickyNotificationService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" >
+            <property
+                android:name="android.app.property.FOREGROUND_SERVICE_TYPE_SPECIAL_USE"
+                android:value="Persistent sticky task bar showing next pending task and quick completion" />
+        </service>
+
+        <receiver
+            android:name="com.smarttask.app.widget.TaskAppWidgetProvider"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_task_info" />
+        </receiver>
         <receiver
             android:name="com.smarttask.app.data.notification.ReminderReceiver"
             android:exported="false" />
@@ -60,6 +113,13 @@
             android:exported="false" >
             <intent-filter>
                 <action android:name="com.smarttask.app.ACTION_COMPLETE_TASK" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.smarttask.app.data.notification.SnoozeActionReceiver"
+            android:exported="false" >
+            <intent-filter>
+                <action android:name="com.smarttask.app.ACTION_SNOOZE_TASK" />
             </intent-filter>
         </receiver>
         <receiver

@@ -4,7 +4,11 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import com.smarttask.app.SmartTaskApplication
 import com.smarttask.app.data.local.TaskEntity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 object ReminderScheduler {
 
@@ -50,5 +54,17 @@ object ReminderScheduler {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         alarmManager.cancel(pendingIntent)
+    }
+
+    fun rescheduleAllReminders(context: Context) {
+        val app = context.applicationContext as SmartTaskApplication
+        CoroutineScope(Dispatchers.IO).launch {
+            val tasks = app.database.taskDao().getAllActiveTasksDirect()
+            tasks.forEach { task ->
+                if (task.dueAt != null && !task.isDone && !task.isArchived) {
+                    scheduleReminder(context, task)
+                }
+            }
+        }
     }
 }

@@ -40,6 +40,11 @@
     <string name="label_due_time">Due Time</string>
     <string name="label_estimated_minutes">Estimated Duration (minutes)</string>
 
+    <!-- Quick Date Chips -->
+    <string name="chip_date_today">Today</string>
+    <string name="chip_date_tomorrow">Tomorrow</string>
+    <string name="chip_date_next_week">Next Week</string>
+
     <string name="priority_low">Low</string>
     <string name="priority_medium">Medium</string>
     <string name="priority_high">High</string>
@@ -65,7 +70,7 @@
 
     <!-- Archive Screen -->
     <string name="title_archived_tasks">Archived Tasks</string>
-    <string name="archive_subtitle">Archived tasks are stored safely here</string>
+    <string name="archive_subtitle">Swipe right to restore or left to delete</string>
     <string name="btn_unarchive">Unarchive</string>
     <string name="btn_clear_archive">Clear All Archive</string>
 
@@ -88,11 +93,21 @@
     <string name="confirm_delete_msg">Are you sure you want to delete this task? This action cannot be undone.</string>
     <string name="confirm_reset_data_msg">Are you sure you want to delete ALL tasks and reset the database?</string>
 
+    <!-- Undo & Feedback -->
+    <string name="msg_task_deleted">Task deleted</string>
+    <string name="msg_task_restored">Task restored from archive</string>
+    <string name="msg_task_completed">Task marked complete</string>
+    <string name="msg_task_reopened">Task reopened</string>
+    <string name="action_undo">Undo</string>
+    <string name="confirm_clear_archive_msg">Are you sure you want to permanently delete all archived tasks?</string>
+
     <!-- Empty States -->
     <string name="empty_tasks_title">No tasks found</string>
     <string name="empty_tasks_subtitle">Tap + button to create your first task!</string>
+    <string name="empty_tasks_motivating_title">You\'re all caught up! 🎉</string>
+    <string name="empty_tasks_motivating_subtitle">No pending tasks right now. Enjoy your day or tap + below to add a task.</string>
     <string name="empty_archive_title">Archive is empty</string>
-    <string name="empty_archive_subtitle">Archived tasks will appear here</string>
+    <string name="empty_archive_subtitle">Archived tasks will appear here. Swipe right to restore any task.</string>
     <string name="empty_history_title">No completed tasks yet</string>
-    <string name="empty_history_subtitle">Complete tasks to view your progress history</string>
+    <string name="empty_history_subtitle">Complete tasks to view your progress history and productivity analytics.</string>
 </resources>

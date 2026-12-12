@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.ChipGroup;
 import com.smarttask.app.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -22,7 +23,19 @@ public final class FragmentSettingsBinding implements ViewBinding {
   private final LinearLayout rootView;
 
   @NonNull
+  public final MaterialButton btnAddCategory;
+
+  @NonNull
+  public final MaterialButton btnExportJson;
+
+  @NonNull
+  public final MaterialButton btnImportJson;
+
+  @NonNull
   public final MaterialButton btnResetAllData;
+
+  @NonNull
+  public final ChipGroup chipGroupCustomCategories;
 
   @NonNull
   public final RadioButton rbThemeDark;
@@ -37,11 +50,17 @@ public final class FragmentSettingsBinding implements ViewBinding {
   public final RadioGroup rgTheme;
 
   private FragmentSettingsBinding(@NonNull LinearLayout rootView,
-      @NonNull MaterialButton btnResetAllData, @NonNull RadioButton rbThemeDark,
+      @NonNull MaterialButton btnAddCategory, @NonNull MaterialButton btnExportJson,
+      @NonNull MaterialButton btnImportJson, @NonNull MaterialButton btnResetAllData,
+      @NonNull ChipGroup chipGroupCustomCategories, @NonNull RadioButton rbThemeDark,
       @NonNull RadioButton rbThemeLight, @NonNull RadioButton rbThemeSystem,
       @NonNull RadioGroup rgTheme) {
     this.rootView = rootView;
+    this.btnAddCategory = btnAddCategory;
+    this.btnExportJson = btnExportJson;
+    this.btnImportJson = btnImportJson;
     this.btnResetAllData = btnResetAllData;
+    this.chipGroupCustomCategories = chipGroupCustomCategories;
     this.rbThemeDark = rbThemeDark;
     this.rbThemeLight = rbThemeLight;
     this.rbThemeSystem = rbThemeSystem;
@@ -75,9 +94,33 @@ public final class FragmentSettingsBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnAddCategory;
+      MaterialButton btnAddCategory = ViewBindings.findChildViewById(rootView, id);
+      if (btnAddCategory == null) {
+        break missingId;
+      }
+
+      id = R.id.btnExportJson;
+      MaterialButton btnExportJson = ViewBindings.findChildViewById(rootView, id);
+      if (btnExportJson == null) {
+        break missingId;
+      }
+
+      id = R.id.btnImportJson;
+      MaterialButton btnImportJson = ViewBindings.findChildViewById(rootView, id);
+      if (btnImportJson == null) {
+        break missingId;
+      }
+
       id = R.id.btnResetAllData;
       MaterialButton btnResetAllData = ViewBindings.findChildViewById(rootView, id);
       if (btnResetAllData == null) {
+        break missingId;
+      }
+
+      id = R.id.chipGroupCustomCategories;
+      ChipGroup chipGroupCustomCategories = ViewBindings.findChildViewById(rootView, id);
+      if (chipGroupCustomCategories == null) {
         break missingId;
       }
 
@@ -105,8 +148,9 @@ public final class FragmentSettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentSettingsBinding((LinearLayout) rootView, btnResetAllData, rbThemeDark,
-          rbThemeLight, rbThemeSystem, rgTheme);
+      return new FragmentSettingsBinding((LinearLayout) rootView, btnAddCategory, btnExportJson,
+          btnImportJson, btnResetAllData, chipGroupCustomCategories, rbThemeDark, rbThemeLight,
+          rbThemeSystem, rgTheme);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

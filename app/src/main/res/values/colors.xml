@@ -31,8 +31,26 @@
     <color name="priority_medium">#F59E0B</color>
     <color name="priority_low">#16A34A</color>
 
+    <!-- Material 3 Priority Tonal Containers (Light Mode) -->
+    <color name="priority_high_container">#FEE2E2</color>
+    <color name="on_priority_high_container">#991B1B</color>
+
+    <color name="priority_medium_container">#FEF3C7</color>
+    <color name="on_priority_medium_container">#92400E</color>
+
+    <color name="priority_low_container">#DCFCE7</color>
+    <color name="on_priority_low_container">#166534</color>
+
+    <!-- Material 3 Category Tonal Container (Light Mode) -->
+    <color name="category_container">#EEF2FF</color>
+    <color name="on_category_container">#3730A3</color>
+
     <color name="progress_bg">#E2E8F0</color>
     <color name="card_hero_bg">#EEF2FF</color>
+
+    <!-- Overdue Container (Material 3 Error Container) -->
+    <color name="overdue_container">#FEE2E2</color>
+    <color name="on_overdue_container">#991B1B</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>

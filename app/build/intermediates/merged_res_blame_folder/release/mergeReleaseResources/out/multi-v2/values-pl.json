@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.smarttask.app-mergeReleaseResources-41:/values-pl/values-pl.xml",
+            "outputFile": "com.smarttask.app-mergeReleaseResources-42:/values-pl/values-pl.xml",
             "map": [
                 {
                     "source": "C:\\Users\\borsh\\.gradle\\caches\\8.11.1\\transforms\\8d51a4780e378f4e85a25e668a0281c2\\transformed\\material-1.12.0\\res\\values-pl\\values-pl.xml",

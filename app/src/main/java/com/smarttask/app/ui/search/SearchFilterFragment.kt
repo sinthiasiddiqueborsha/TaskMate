@@ -75,10 +75,21 @@ class SearchFilterFragment : Fragment() {
         binding.etSearchQuery.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                viewModel.setSearchQuery(s?.toString() ?: "")
+                val query = s?.toString() ?: ""
+                viewModel.setSearchQuery(query)
+                binding.btnClearSearch.visibility = if (query.isNotEmpty()) View.VISIBLE else View.GONE
             }
             override fun afterTextChanged(s: Editable?) {}
         })
+
+        binding.btnClearSearch.setOnClickListener {
+            binding.etSearchQuery.text?.clear()
+            viewModel.setSearchQuery("")
+        }
+
+        binding.btnResetFilters.setOnClickListener {
+            resetAllFilters()
+        }
 
         binding.chipGroupSearchFilters.setOnCheckedStateChangeListener { _, checkedIds ->
             if (checkedIds.isEmpty()) return@setOnCheckedStateChangeListener
@@ -89,6 +100,13 @@ class SearchFilterFragment : Fragment() {
                 R.id.chipSearchLowPriority -> viewModel.setPriorityFilter(TaskEntity.PRIORITY_LOW)
             }
         }
+    }
+
+    private fun resetAllFilters() {
+        binding.etSearchQuery.text?.clear()
+        viewModel.setSearchQuery("")
+        viewModel.setPriorityFilter(null)
+        binding.chipSearchAll.isChecked = true
     }
 
     private fun observeViewModel() {

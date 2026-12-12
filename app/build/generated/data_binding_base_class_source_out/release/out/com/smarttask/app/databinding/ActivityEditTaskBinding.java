@@ -14,6 +14,7 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 import com.smarttask.app.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -54,6 +55,9 @@ public final class ActivityEditTaskBinding implements ViewBinding {
   public final RadioGroup rgPriority;
 
   @NonNull
+  public final TextInputLayout tilTitle;
+
+  @NonNull
   public final MaterialToolbar toolbar;
 
   private ActivityEditTaskBinding(@NonNull LinearLayout rootView,
@@ -62,7 +66,7 @@ public final class ActivityEditTaskBinding implements ViewBinding {
       @NonNull TextInputEditText etNote, @NonNull TextInputEditText etTitle,
       @NonNull RadioButton rbPriorityHigh, @NonNull RadioButton rbPriorityLow,
       @NonNull RadioButton rbPriorityMedium, @NonNull RadioGroup rgPriority,
-      @NonNull MaterialToolbar toolbar) {
+      @NonNull TextInputLayout tilTitle, @NonNull MaterialToolbar toolbar) {
     this.rootView = rootView;
     this.btnArchive = btnArchive;
     this.btnDelete = btnDelete;
@@ -74,6 +78,7 @@ public final class ActivityEditTaskBinding implements ViewBinding {
     this.rbPriorityLow = rbPriorityLow;
     this.rbPriorityMedium = rbPriorityMedium;
     this.rgPriority = rgPriority;
+    this.tilTitle = tilTitle;
     this.toolbar = toolbar;
   }
 
@@ -164,6 +169,12 @@ public final class ActivityEditTaskBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tilTitle;
+      TextInputLayout tilTitle = ViewBindings.findChildViewById(rootView, id);
+      if (tilTitle == null) {
+        break missingId;
+      }
+
       id = R.id.toolbar;
       MaterialToolbar toolbar = ViewBindings.findChildViewById(rootView, id);
       if (toolbar == null) {
@@ -172,7 +183,7 @@ public final class ActivityEditTaskBinding implements ViewBinding {
 
       return new ActivityEditTaskBinding((LinearLayout) rootView, btnArchive, btnDelete,
           btnSaveTask, etCategory, etNote, etTitle, rbPriorityHigh, rbPriorityLow, rbPriorityMedium,
-          rgPriority, toolbar);
+          rgPriority, tilTitle, toolbar);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

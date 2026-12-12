@@ -1,6 +1,9 @@
 package com.smarttask.app.data.repository
 
+import com.smarttask.app.data.local.CategoryEntity
+import com.smarttask.app.data.local.SubtaskEntity
 import com.smarttask.app.data.local.TaskEntity
+import com.smarttask.app.data.local.TaskReminderEntity
 import kotlinx.coroutines.flow.Flow
 
 interface TaskRepository {
@@ -26,4 +29,25 @@ interface TaskRepository {
     suspend fun deleteCompletedTasks()
     suspend fun deleteArchivedTasks()
     suspend fun deleteAllTasks()
+
+    // Subtasks
+    fun getSubtasksForTask(taskId: Int): Flow<List<SubtaskEntity>>
+    suspend fun getSubtasksForTaskDirect(taskId: Int): List<SubtaskEntity>
+    suspend fun insertSubtask(subtask: SubtaskEntity): Long
+    suspend fun updateSubtask(subtask: SubtaskEntity)
+    suspend fun deleteSubtask(subtask: SubtaskEntity)
+    suspend fun toggleSubtaskCompleted(subtask: SubtaskEntity)
+
+    // Custom Categories
+    fun getAllCustomCategories(): Flow<List<CategoryEntity>>
+    suspend fun getAllCustomCategoriesDirect(): List<CategoryEntity>
+    suspend fun insertCategory(category: CategoryEntity): Long
+    suspend fun updateCategory(category: CategoryEntity)
+    suspend fun deleteCategory(category: CategoryEntity)
+
+    // Multiple Reminders
+    fun getRemindersForTask(taskId: Int): Flow<List<TaskReminderEntity>>
+    suspend fun getRemindersForTaskDirect(taskId: Int): List<TaskReminderEntity>
+    suspend fun insertReminder(reminder: TaskReminderEntity): Long
+    suspend fun deleteReminder(reminder: TaskReminderEntity)
 }

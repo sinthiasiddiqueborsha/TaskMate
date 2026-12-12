@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <application
         android:name=".SmartTaskApplication"
@@ -25,6 +31,18 @@
         </activity>
 
         <activity
+            android:name=".ui.calendar.CalendarActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.focus.FocusActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.location.LocationPickerActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.task.AddTaskActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -38,6 +56,27 @@
             android:name=".ui.task.TaskDetailsActivity"
             android:exported="false" />
 
+        <service
+            android:name=".data.notification.StickyNotificationService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.property.FOREGROUND_SERVICE_TYPE_SPECIAL_USE"
+                android:value="Persistent sticky task bar showing next pending task and quick completion" />
+        </service>
+
+        <receiver
+            android:name=".widget.TaskAppWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_task_info" />
+        </receiver>
+
         <receiver
             android:name=".data.notification.ReminderReceiver"
             android:exported="false" />
@@ -47,6 +86,14 @@
             android:exported="false">
             <intent-filter>
                 <action android:name="com.smarttask.app.ACTION_COMPLETE_TASK" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".data.notification.SnoozeActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.smarttask.app.ACTION_SNOOZE_TASK" />
             </intent-filter>
         </receiver>
 

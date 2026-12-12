@@ -50,31 +50,44 @@ class TaskAdapter(
                 binding.tvNote.visibility = View.GONE
             }
 
-            // Priority setup
-            val (priorityText, priorityColorRes) = when (task.priority) {
-                TaskEntity.PRIORITY_HIGH -> Pair("High", R.color.priority_high)
-                TaskEntity.PRIORITY_LOW -> Pair("Low", R.color.priority_low)
-                else -> Pair("Medium", R.color.priority_medium)
+            // Priority setup with M3 tonal container colors
+            val (priorityText, priorityBgColorRes, priorityTextColorRes, barColorRes) = when (task.priority) {
+                TaskEntity.PRIORITY_HIGH -> PriorityTonalInfo("High", R.color.priority_high_container, R.color.on_priority_high_container, R.color.priority_high)
+                TaskEntity.PRIORITY_LOW -> PriorityTonalInfo("Low", R.color.priority_low_container, R.color.on_priority_low_container, R.color.priority_low)
+                else -> PriorityTonalInfo("Medium", R.color.priority_medium_container, R.color.on_priority_medium_container, R.color.priority_medium)
             }
             binding.chipPriority.text = priorityText
-            val priorityColor = ContextCompat.getColor(context, priorityColorRes)
-            binding.priorityIndicator.setBackgroundColor(priorityColor)
+            binding.chipPriority.setChipBackgroundColorResource(priorityBgColorRes)
+            binding.chipPriority.setTextColor(ContextCompat.getColor(context, priorityTextColorRes))
+            binding.priorityIndicator.setBackgroundColor(ContextCompat.getColor(context, barColorRes))
 
-            // Category chip setup
+            // Category chip setup with M3 tonal container colors
             if (!task.category.isNullOrBlank()) {
                 binding.chipCategory.text = task.category
+                binding.chipCategory.setChipBackgroundColorResource(R.color.category_container)
+                binding.chipCategory.setTextColor(ContextCompat.getColor(context, R.color.on_category_container))
                 binding.chipCategory.visibility = View.VISIBLE
             } else {
                 binding.chipCategory.visibility = View.GONE
             }
 
-            // Due Date setup
+            // Due Date & Overdue setup
             if (task.dueAt != null) {
                 val dateFormat = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
-                binding.tvDueDate.text = "Due: ${dateFormat.format(Date(task.dueAt))}"
+                val isOverdue = task.dueAt < System.currentTimeMillis() && !task.isDone
+                if (isOverdue) {
+                    binding.tvDueDate.text = "Overdue: ${dateFormat.format(Date(task.dueAt))}"
+                    binding.tvDueDate.setTextColor(ContextCompat.getColor(context, R.color.on_overdue_container))
+                    binding.cardTask.setCardBackgroundColor(ContextCompat.getColor(context, R.color.overdue_container))
+                } else {
+                    binding.tvDueDate.text = "Due: ${dateFormat.format(Date(task.dueAt))}"
+                    binding.tvDueDate.setTextColor(ContextCompat.getColor(context, R.color.secondary_text))
+                    binding.cardTask.setCardBackgroundColor(ContextCompat.getColor(context, R.color.surface))
+                }
                 binding.tvDueDate.visibility = View.VISIBLE
             } else {
                 binding.tvDueDate.visibility = View.GONE
+                binding.cardTask.setCardBackgroundColor(ContextCompat.getColor(context, R.color.surface))
             }
 
             // Checkbox state
@@ -84,9 +97,20 @@ class TaskAdapter(
                 onToggleDone(task)
             }
 
+            binding.btnArchiveTask.setOnClickListener {
+                onToggleArchived(task)
+            }
+
             binding.root.setOnClickListener { onItemClick(task) }
         }
     }
+
+    private data class PriorityTonalInfo(
+        val text: String,
+        val bgRes: Int,
+        val textRes: Int,
+        val barRes: Int
+    )
 
     private class TaskDiffCallback : DiffUtil.ItemCallback<TaskEntity>() {
         override fun areItemsTheSame(oldItem: TaskEntity, newItem: TaskEntity): Boolean {

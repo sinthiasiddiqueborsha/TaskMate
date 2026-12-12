@@ -1,17 +1,22 @@
 package com.smarttask.app.ui.task
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.smarttask.app.R
 import com.smarttask.app.SmartTaskApplication
 import com.smarttask.app.data.local.TaskEntity
 import com.smarttask.app.databinding.ActivityEditTaskBinding
 import com.smarttask.app.ui.viewmodel.TaskViewModel
 import com.smarttask.app.ui.viewmodel.TaskViewModelFactory
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class EditTaskActivity : AppCompatActivity() {
 
@@ -37,6 +42,7 @@ class EditTaskActivity : AppCompatActivity() {
         }
 
         setupToolbar()
+        setupValidation()
         loadTaskData()
         setupListeners()
     }
@@ -45,25 +51,39 @@ class EditTaskActivity : AppCompatActivity() {
         binding.toolbar.setNavigationOnClickListener { finish() }
     }
 
+    private fun setupValidation() {
+        binding.etTitle.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                if (!s.isNullOrBlank()) {
+                    binding.tilTitle.error = null
+                }
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+    }
+
     private fun loadTaskData() {
         val app = application as SmartTaskApplication
-        runBlocking {
+        lifecycleScope.launch(Dispatchers.IO) {
             currentTask = app.repository.getTaskByIdDirect(taskId)
-        }
-        currentTask?.let { task ->
-            binding.etTitle.setText(task.title)
-            binding.etNote.setText(task.note)
-            binding.etCategory.setText(task.category)
-            when (task.priority) {
-                TaskEntity.PRIORITY_LOW -> binding.rbPriorityLow.isChecked = true
-                TaskEntity.PRIORITY_HIGH -> binding.rbPriorityHigh.isChecked = true
-                else -> binding.rbPriorityMedium.isChecked = true
-            }
+            withContext(Dispatchers.Main) {
+                currentTask?.let { task ->
+                    binding.etTitle.setText(task.title)
+                    binding.etNote.setText(task.note)
+                    binding.etCategory.setText(task.category)
+                    when (task.priority) {
+                        TaskEntity.PRIORITY_LOW -> binding.rbPriorityLow.isChecked = true
+                        TaskEntity.PRIORITY_HIGH -> binding.rbPriorityHigh.isChecked = true
+                        else -> binding.rbPriorityMedium.isChecked = true
+                    }
 
-            if (task.isArchived) {
-                binding.btnArchive.text = getString(R.string.btn_unarchive)
-            } else {
-                binding.btnArchive.text = getString(R.string.btn_archive)
+                    if (task.isArchived) {
+                        binding.btnArchive.text = getString(R.string.btn_unarchive)
+                    } else {
+                        binding.btnArchive.text = getString(R.string.btn_archive)
+                    }
+                }
             }
         }
     }
@@ -81,7 +101,8 @@ class EditTaskActivity : AppCompatActivity() {
             }
 
             if (title.isBlank()) {
-                binding.etTitle.error = "Title cannot be blank"
+                binding.tilTitle.error = "Task title is required"
+                binding.etTitle.requestFocus()
                 return@setOnClickListener
             }
 

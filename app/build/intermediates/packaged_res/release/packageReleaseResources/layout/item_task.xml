@@ -46,7 +46,7 @@
             android:layout_marginEnd="8dp"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/ivDragHandle"
+            app:layout_constraintEnd_toStartOf="@id/btnArchiveTask"
             app:layout_constraintStart_toEndOf="@id/cbIsDone"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -110,6 +110,20 @@
             </LinearLayout>
 
         </LinearLayout>
+
+        <!-- Archive Action Button Icon -->
+        <ImageButton
+            android:id="@+id/btnArchiveTask"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Archive task"
+            android:src="@android:drawable/ic_menu_save"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/ivDragHandle"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="?attr/colorOnSurfaceVariant" />
 
         <!-- Drag Handle Icon -->
         <ImageView

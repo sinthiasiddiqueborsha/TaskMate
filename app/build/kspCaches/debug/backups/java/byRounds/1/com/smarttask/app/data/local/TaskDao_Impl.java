@@ -14,6 +14,7 @@ import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.sqlite.db.SupportSQLiteStatement;
 import java.lang.Class;
+import java.lang.Double;
 import java.lang.Exception;
 import java.lang.Long;
 import java.lang.Object;
@@ -58,7 +59,7 @@ public final class TaskDao_Impl implements TaskDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `tasks` (`id`,`title`,`note`,`priority`,`due_at`,`position`,`is_done`,`is_archived`,`created_at`,`completed_at`,`category`,`reminder_at`,`is_pinned`,`recurrence`,`estimated_minutes`,`spent_minutes`,`color_hex`,`subtasks_raw`,`attachment_uri`,`updated_at`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR REPLACE INTO `tasks` (`id`,`title`,`note`,`priority`,`due_at`,`position`,`is_done`,`is_archived`,`created_at`,`completed_at`,`category`,`reminder_at`,`is_pinned`,`recurrence`,`estimated_minutes`,`spent_minutes`,`color_hex`,`subtasks_raw`,`attachment_uri`,`updated_at`,`recurrence_type`,`recurrence_interval`,`recurrence_days_of_week`,`alarm_lead_mins`,`alarm_repeat_interval_mins`,`alarm_snooze_mins`,`location_name`,`latitude`,`longitude`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -123,6 +124,31 @@ public final class TaskDao_Impl implements TaskDao {
           statement.bindString(19, entity.getAttachmentUri());
         }
         statement.bindLong(20, entity.getUpdatedAt());
+        statement.bindString(21, entity.getRecurrenceType());
+        statement.bindLong(22, entity.getRecurrenceInterval());
+        if (entity.getRecurrenceDaysOfWeek() == null) {
+          statement.bindNull(23);
+        } else {
+          statement.bindString(23, entity.getRecurrenceDaysOfWeek());
+        }
+        statement.bindLong(24, entity.getAlarmLeadMins());
+        statement.bindLong(25, entity.getAlarmRepeatIntervalMins());
+        statement.bindLong(26, entity.getAlarmSnoozeMins());
+        if (entity.getLocationName() == null) {
+          statement.bindNull(27);
+        } else {
+          statement.bindString(27, entity.getLocationName());
+        }
+        if (entity.getLatitude() == null) {
+          statement.bindNull(28);
+        } else {
+          statement.bindDouble(28, entity.getLatitude());
+        }
+        if (entity.getLongitude() == null) {
+          statement.bindNull(29);
+        } else {
+          statement.bindDouble(29, entity.getLongitude());
+        }
       }
     };
     this.__deletionAdapterOfTaskEntity = new EntityDeletionOrUpdateAdapter<TaskEntity>(__db) {
@@ -142,7 +168,7 @@ public final class TaskDao_Impl implements TaskDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `tasks` SET `id` = ?,`title` = ?,`note` = ?,`priority` = ?,`due_at` = ?,`position` = ?,`is_done` = ?,`is_archived` = ?,`created_at` = ?,`completed_at` = ?,`category` = ?,`reminder_at` = ?,`is_pinned` = ?,`recurrence` = ?,`estimated_minutes` = ?,`spent_minutes` = ?,`color_hex` = ?,`subtasks_raw` = ?,`attachment_uri` = ?,`updated_at` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `tasks` SET `id` = ?,`title` = ?,`note` = ?,`priority` = ?,`due_at` = ?,`position` = ?,`is_done` = ?,`is_archived` = ?,`created_at` = ?,`completed_at` = ?,`category` = ?,`reminder_at` = ?,`is_pinned` = ?,`recurrence` = ?,`estimated_minutes` = ?,`spent_minutes` = ?,`color_hex` = ?,`subtasks_raw` = ?,`attachment_uri` = ?,`updated_at` = ?,`recurrence_type` = ?,`recurrence_interval` = ?,`recurrence_days_of_week` = ?,`alarm_lead_mins` = ?,`alarm_repeat_interval_mins` = ?,`alarm_snooze_mins` = ?,`location_name` = ?,`latitude` = ?,`longitude` = ? WHERE `id` = ?";
       }
 
       @Override
@@ -207,7 +233,32 @@ public final class TaskDao_Impl implements TaskDao {
           statement.bindString(19, entity.getAttachmentUri());
         }
         statement.bindLong(20, entity.getUpdatedAt());
-        statement.bindLong(21, entity.getId());
+        statement.bindString(21, entity.getRecurrenceType());
+        statement.bindLong(22, entity.getRecurrenceInterval());
+        if (entity.getRecurrenceDaysOfWeek() == null) {
+          statement.bindNull(23);
+        } else {
+          statement.bindString(23, entity.getRecurrenceDaysOfWeek());
+        }
+        statement.bindLong(24, entity.getAlarmLeadMins());
+        statement.bindLong(25, entity.getAlarmRepeatIntervalMins());
+        statement.bindLong(26, entity.getAlarmSnoozeMins());
+        if (entity.getLocationName() == null) {
+          statement.bindNull(27);
+        } else {
+          statement.bindString(27, entity.getLocationName());
+        }
+        if (entity.getLatitude() == null) {
+          statement.bindNull(28);
+        } else {
+          statement.bindDouble(28, entity.getLatitude());
+        }
+        if (entity.getLongitude() == null) {
+          statement.bindNull(29);
+        } else {
+          statement.bindDouble(29, entity.getLongitude());
+        }
+        statement.bindLong(30, entity.getId());
       }
     };
     this.__preparedStmtOfDeleteTaskById = new SharedSQLiteStatement(__db) {
@@ -527,6 +578,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = CursorUtil.getColumnIndexOrThrow(_cursor, "subtasks_raw");
           final int _cursorIndexOfAttachmentUri = CursorUtil.getColumnIndexOrThrow(_cursor, "attachment_uri");
           final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updated_at");
+          final int _cursorIndexOfRecurrenceType = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_type");
+          final int _cursorIndexOfRecurrenceInterval = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_interval");
+          final int _cursorIndexOfRecurrenceDaysOfWeek = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_days_of_week");
+          final int _cursorIndexOfAlarmLeadMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_lead_mins");
+          final int _cursorIndexOfAlarmRepeatIntervalMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_repeat_interval_mins");
+          final int _cursorIndexOfAlarmSnoozeMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_snooze_mins");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "location_name");
+          final int _cursorIndexOfLatitude = CursorUtil.getColumnIndexOrThrow(_cursor, "latitude");
+          final int _cursorIndexOfLongitude = CursorUtil.getColumnIndexOrThrow(_cursor, "longitude");
           final TaskEntity _result;
           if (_cursor.moveToFirst()) {
             final int _tmpId;
@@ -611,7 +671,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _result = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _result = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
           } else {
             _result = null;
           }
@@ -662,6 +756,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = CursorUtil.getColumnIndexOrThrow(_cursor, "subtasks_raw");
           final int _cursorIndexOfAttachmentUri = CursorUtil.getColumnIndexOrThrow(_cursor, "attachment_uri");
           final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updated_at");
+          final int _cursorIndexOfRecurrenceType = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_type");
+          final int _cursorIndexOfRecurrenceInterval = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_interval");
+          final int _cursorIndexOfRecurrenceDaysOfWeek = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_days_of_week");
+          final int _cursorIndexOfAlarmLeadMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_lead_mins");
+          final int _cursorIndexOfAlarmRepeatIntervalMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_repeat_interval_mins");
+          final int _cursorIndexOfAlarmSnoozeMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_snooze_mins");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "location_name");
+          final int _cursorIndexOfLatitude = CursorUtil.getColumnIndexOrThrow(_cursor, "latitude");
+          final int _cursorIndexOfLongitude = CursorUtil.getColumnIndexOrThrow(_cursor, "longitude");
           final TaskEntity _result;
           if (_cursor.moveToFirst()) {
             final int _tmpId;
@@ -746,7 +849,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _result = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _result = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
           } else {
             _result = null;
           }
@@ -761,7 +898,7 @@ public final class TaskDao_Impl implements TaskDao {
 
   @Override
   public Flow<List<TaskEntity>> getTodoTasks() {
-    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at` FROM tasks WHERE is_done = 0 AND is_archived = 0 ORDER BY is_pinned DESC, priority DESC, position ASC, created_at DESC";
+    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at`, `tasks`.`recurrence_type` AS `recurrence_type`, `tasks`.`recurrence_interval` AS `recurrence_interval`, `tasks`.`recurrence_days_of_week` AS `recurrence_days_of_week`, `tasks`.`alarm_lead_mins` AS `alarm_lead_mins`, `tasks`.`alarm_repeat_interval_mins` AS `alarm_repeat_interval_mins`, `tasks`.`alarm_snooze_mins` AS `alarm_snooze_mins`, `tasks`.`location_name` AS `location_name`, `tasks`.`latitude` AS `latitude`, `tasks`.`longitude` AS `longitude` FROM tasks WHERE is_done = 0 AND is_archived = 0 ORDER BY is_pinned DESC, priority DESC, position ASC, created_at DESC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
     return CoroutinesRoom.createFlow(__db, false, new String[] {"tasks"}, new Callable<List<TaskEntity>>() {
       @Override
@@ -789,6 +926,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = 17;
           final int _cursorIndexOfAttachmentUri = 18;
           final int _cursorIndexOfUpdatedAt = 19;
+          final int _cursorIndexOfRecurrenceType = 20;
+          final int _cursorIndexOfRecurrenceInterval = 21;
+          final int _cursorIndexOfRecurrenceDaysOfWeek = 22;
+          final int _cursorIndexOfAlarmLeadMins = 23;
+          final int _cursorIndexOfAlarmRepeatIntervalMins = 24;
+          final int _cursorIndexOfAlarmSnoozeMins = 25;
+          final int _cursorIndexOfLocationName = 26;
+          final int _cursorIndexOfLatitude = 27;
+          final int _cursorIndexOfLongitude = 28;
           final List<TaskEntity> _result = new ArrayList<TaskEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final TaskEntity _item;
@@ -874,7 +1020,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
             _result.add(_item);
           }
           return _result;
@@ -892,7 +1072,7 @@ public final class TaskDao_Impl implements TaskDao {
 
   @Override
   public Flow<List<TaskEntity>> getCompletedTasks() {
-    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at` FROM tasks WHERE is_done = 1 AND is_archived = 0 ORDER BY completed_at DESC, position ASC";
+    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at`, `tasks`.`recurrence_type` AS `recurrence_type`, `tasks`.`recurrence_interval` AS `recurrence_interval`, `tasks`.`recurrence_days_of_week` AS `recurrence_days_of_week`, `tasks`.`alarm_lead_mins` AS `alarm_lead_mins`, `tasks`.`alarm_repeat_interval_mins` AS `alarm_repeat_interval_mins`, `tasks`.`alarm_snooze_mins` AS `alarm_snooze_mins`, `tasks`.`location_name` AS `location_name`, `tasks`.`latitude` AS `latitude`, `tasks`.`longitude` AS `longitude` FROM tasks WHERE is_done = 1 AND is_archived = 0 ORDER BY completed_at DESC, position ASC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
     return CoroutinesRoom.createFlow(__db, false, new String[] {"tasks"}, new Callable<List<TaskEntity>>() {
       @Override
@@ -920,6 +1100,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = 17;
           final int _cursorIndexOfAttachmentUri = 18;
           final int _cursorIndexOfUpdatedAt = 19;
+          final int _cursorIndexOfRecurrenceType = 20;
+          final int _cursorIndexOfRecurrenceInterval = 21;
+          final int _cursorIndexOfRecurrenceDaysOfWeek = 22;
+          final int _cursorIndexOfAlarmLeadMins = 23;
+          final int _cursorIndexOfAlarmRepeatIntervalMins = 24;
+          final int _cursorIndexOfAlarmSnoozeMins = 25;
+          final int _cursorIndexOfLocationName = 26;
+          final int _cursorIndexOfLatitude = 27;
+          final int _cursorIndexOfLongitude = 28;
           final List<TaskEntity> _result = new ArrayList<TaskEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final TaskEntity _item;
@@ -1005,7 +1194,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
             _result.add(_item);
           }
           return _result;
@@ -1023,7 +1246,7 @@ public final class TaskDao_Impl implements TaskDao {
 
   @Override
   public Flow<List<TaskEntity>> getArchivedTasks() {
-    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at` FROM tasks WHERE is_archived = 1 ORDER BY updated_at DESC";
+    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at`, `tasks`.`recurrence_type` AS `recurrence_type`, `tasks`.`recurrence_interval` AS `recurrence_interval`, `tasks`.`recurrence_days_of_week` AS `recurrence_days_of_week`, `tasks`.`alarm_lead_mins` AS `alarm_lead_mins`, `tasks`.`alarm_repeat_interval_mins` AS `alarm_repeat_interval_mins`, `tasks`.`alarm_snooze_mins` AS `alarm_snooze_mins`, `tasks`.`location_name` AS `location_name`, `tasks`.`latitude` AS `latitude`, `tasks`.`longitude` AS `longitude` FROM tasks WHERE is_archived = 1 ORDER BY updated_at DESC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
     return CoroutinesRoom.createFlow(__db, false, new String[] {"tasks"}, new Callable<List<TaskEntity>>() {
       @Override
@@ -1051,6 +1274,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = 17;
           final int _cursorIndexOfAttachmentUri = 18;
           final int _cursorIndexOfUpdatedAt = 19;
+          final int _cursorIndexOfRecurrenceType = 20;
+          final int _cursorIndexOfRecurrenceInterval = 21;
+          final int _cursorIndexOfRecurrenceDaysOfWeek = 22;
+          final int _cursorIndexOfAlarmLeadMins = 23;
+          final int _cursorIndexOfAlarmRepeatIntervalMins = 24;
+          final int _cursorIndexOfAlarmSnoozeMins = 25;
+          final int _cursorIndexOfLocationName = 26;
+          final int _cursorIndexOfLatitude = 27;
+          final int _cursorIndexOfLongitude = 28;
           final List<TaskEntity> _result = new ArrayList<TaskEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final TaskEntity _item;
@@ -1136,7 +1368,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
             _result.add(_item);
           }
           return _result;
@@ -1154,7 +1420,7 @@ public final class TaskDao_Impl implements TaskDao {
 
   @Override
   public Flow<TaskEntity> getNextPendingTask() {
-    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at` FROM tasks WHERE is_done = 0 AND is_archived = 0 ORDER BY is_pinned DESC, priority DESC, CASE WHEN due_at IS NULL THEN 1 ELSE 0 END, due_at ASC, position ASC LIMIT 1";
+    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at`, `tasks`.`recurrence_type` AS `recurrence_type`, `tasks`.`recurrence_interval` AS `recurrence_interval`, `tasks`.`recurrence_days_of_week` AS `recurrence_days_of_week`, `tasks`.`alarm_lead_mins` AS `alarm_lead_mins`, `tasks`.`alarm_repeat_interval_mins` AS `alarm_repeat_interval_mins`, `tasks`.`alarm_snooze_mins` AS `alarm_snooze_mins`, `tasks`.`location_name` AS `location_name`, `tasks`.`latitude` AS `latitude`, `tasks`.`longitude` AS `longitude` FROM tasks WHERE is_done = 0 AND is_archived = 0 ORDER BY is_pinned DESC, priority DESC, CASE WHEN due_at IS NULL THEN 1 ELSE 0 END, due_at ASC, position ASC LIMIT 1";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
     return CoroutinesRoom.createFlow(__db, false, new String[] {"tasks"}, new Callable<TaskEntity>() {
       @Override
@@ -1182,6 +1448,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = 17;
           final int _cursorIndexOfAttachmentUri = 18;
           final int _cursorIndexOfUpdatedAt = 19;
+          final int _cursorIndexOfRecurrenceType = 20;
+          final int _cursorIndexOfRecurrenceInterval = 21;
+          final int _cursorIndexOfRecurrenceDaysOfWeek = 22;
+          final int _cursorIndexOfAlarmLeadMins = 23;
+          final int _cursorIndexOfAlarmRepeatIntervalMins = 24;
+          final int _cursorIndexOfAlarmSnoozeMins = 25;
+          final int _cursorIndexOfLocationName = 26;
+          final int _cursorIndexOfLatitude = 27;
+          final int _cursorIndexOfLongitude = 28;
           final TaskEntity _result;
           if (_cursor.moveToFirst()) {
             final int _tmpId;
@@ -1266,7 +1541,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _result = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _result = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
           } else {
             _result = null;
           }
@@ -1285,7 +1594,7 @@ public final class TaskDao_Impl implements TaskDao {
 
   @Override
   public Object getNextPendingTaskDirect(final Continuation<? super TaskEntity> $completion) {
-    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at` FROM tasks WHERE is_done = 0 AND is_archived = 0 ORDER BY is_pinned DESC, priority DESC, CASE WHEN due_at IS NULL THEN 1 ELSE 0 END, due_at ASC, position ASC LIMIT 1";
+    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at`, `tasks`.`recurrence_type` AS `recurrence_type`, `tasks`.`recurrence_interval` AS `recurrence_interval`, `tasks`.`recurrence_days_of_week` AS `recurrence_days_of_week`, `tasks`.`alarm_lead_mins` AS `alarm_lead_mins`, `tasks`.`alarm_repeat_interval_mins` AS `alarm_repeat_interval_mins`, `tasks`.`alarm_snooze_mins` AS `alarm_snooze_mins`, `tasks`.`location_name` AS `location_name`, `tasks`.`latitude` AS `latitude`, `tasks`.`longitude` AS `longitude` FROM tasks WHERE is_done = 0 AND is_archived = 0 ORDER BY is_pinned DESC, priority DESC, CASE WHEN due_at IS NULL THEN 1 ELSE 0 END, due_at ASC, position ASC LIMIT 1";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
     final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
     return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<TaskEntity>() {
@@ -1314,6 +1623,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = 17;
           final int _cursorIndexOfAttachmentUri = 18;
           final int _cursorIndexOfUpdatedAt = 19;
+          final int _cursorIndexOfRecurrenceType = 20;
+          final int _cursorIndexOfRecurrenceInterval = 21;
+          final int _cursorIndexOfRecurrenceDaysOfWeek = 22;
+          final int _cursorIndexOfAlarmLeadMins = 23;
+          final int _cursorIndexOfAlarmRepeatIntervalMins = 24;
+          final int _cursorIndexOfAlarmSnoozeMins = 25;
+          final int _cursorIndexOfLocationName = 26;
+          final int _cursorIndexOfLatitude = 27;
+          final int _cursorIndexOfLongitude = 28;
           final TaskEntity _result;
           if (_cursor.moveToFirst()) {
             final int _tmpId;
@@ -1398,7 +1716,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _result = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _result = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
           } else {
             _result = null;
           }
@@ -1445,6 +1797,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = CursorUtil.getColumnIndexOrThrow(_cursor, "subtasks_raw");
           final int _cursorIndexOfAttachmentUri = CursorUtil.getColumnIndexOrThrow(_cursor, "attachment_uri");
           final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updated_at");
+          final int _cursorIndexOfRecurrenceType = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_type");
+          final int _cursorIndexOfRecurrenceInterval = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_interval");
+          final int _cursorIndexOfRecurrenceDaysOfWeek = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_days_of_week");
+          final int _cursorIndexOfAlarmLeadMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_lead_mins");
+          final int _cursorIndexOfAlarmRepeatIntervalMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_repeat_interval_mins");
+          final int _cursorIndexOfAlarmSnoozeMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_snooze_mins");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "location_name");
+          final int _cursorIndexOfLatitude = CursorUtil.getColumnIndexOrThrow(_cursor, "latitude");
+          final int _cursorIndexOfLongitude = CursorUtil.getColumnIndexOrThrow(_cursor, "longitude");
           final List<TaskEntity> _result = new ArrayList<TaskEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final TaskEntity _item;
@@ -1530,7 +1891,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
             _result.add(_item);
           }
           return _result;
@@ -1578,6 +1973,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = CursorUtil.getColumnIndexOrThrow(_cursor, "subtasks_raw");
           final int _cursorIndexOfAttachmentUri = CursorUtil.getColumnIndexOrThrow(_cursor, "attachment_uri");
           final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updated_at");
+          final int _cursorIndexOfRecurrenceType = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_type");
+          final int _cursorIndexOfRecurrenceInterval = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_interval");
+          final int _cursorIndexOfRecurrenceDaysOfWeek = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_days_of_week");
+          final int _cursorIndexOfAlarmLeadMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_lead_mins");
+          final int _cursorIndexOfAlarmRepeatIntervalMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_repeat_interval_mins");
+          final int _cursorIndexOfAlarmSnoozeMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_snooze_mins");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "location_name");
+          final int _cursorIndexOfLatitude = CursorUtil.getColumnIndexOrThrow(_cursor, "latitude");
+          final int _cursorIndexOfLongitude = CursorUtil.getColumnIndexOrThrow(_cursor, "longitude");
           final List<TaskEntity> _result = new ArrayList<TaskEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final TaskEntity _item;
@@ -1663,7 +2067,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
             _result.add(_item);
           }
           return _result;
@@ -1711,6 +2149,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = CursorUtil.getColumnIndexOrThrow(_cursor, "subtasks_raw");
           final int _cursorIndexOfAttachmentUri = CursorUtil.getColumnIndexOrThrow(_cursor, "attachment_uri");
           final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updated_at");
+          final int _cursorIndexOfRecurrenceType = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_type");
+          final int _cursorIndexOfRecurrenceInterval = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_interval");
+          final int _cursorIndexOfRecurrenceDaysOfWeek = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_days_of_week");
+          final int _cursorIndexOfAlarmLeadMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_lead_mins");
+          final int _cursorIndexOfAlarmRepeatIntervalMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_repeat_interval_mins");
+          final int _cursorIndexOfAlarmSnoozeMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_snooze_mins");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "location_name");
+          final int _cursorIndexOfLatitude = CursorUtil.getColumnIndexOrThrow(_cursor, "latitude");
+          final int _cursorIndexOfLongitude = CursorUtil.getColumnIndexOrThrow(_cursor, "longitude");
           final List<TaskEntity> _result = new ArrayList<TaskEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final TaskEntity _item;
@@ -1796,7 +2243,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
             _result.add(_item);
           }
           return _result;
@@ -1844,6 +2325,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = CursorUtil.getColumnIndexOrThrow(_cursor, "subtasks_raw");
           final int _cursorIndexOfAttachmentUri = CursorUtil.getColumnIndexOrThrow(_cursor, "attachment_uri");
           final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updated_at");
+          final int _cursorIndexOfRecurrenceType = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_type");
+          final int _cursorIndexOfRecurrenceInterval = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_interval");
+          final int _cursorIndexOfRecurrenceDaysOfWeek = CursorUtil.getColumnIndexOrThrow(_cursor, "recurrence_days_of_week");
+          final int _cursorIndexOfAlarmLeadMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_lead_mins");
+          final int _cursorIndexOfAlarmRepeatIntervalMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_repeat_interval_mins");
+          final int _cursorIndexOfAlarmSnoozeMins = CursorUtil.getColumnIndexOrThrow(_cursor, "alarm_snooze_mins");
+          final int _cursorIndexOfLocationName = CursorUtil.getColumnIndexOrThrow(_cursor, "location_name");
+          final int _cursorIndexOfLatitude = CursorUtil.getColumnIndexOrThrow(_cursor, "latitude");
+          final int _cursorIndexOfLongitude = CursorUtil.getColumnIndexOrThrow(_cursor, "longitude");
           final List<TaskEntity> _result = new ArrayList<TaskEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final TaskEntity _item;
@@ -1929,7 +2419,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
             _result.add(_item);
           }
           return _result;
@@ -1976,7 +2500,7 @@ public final class TaskDao_Impl implements TaskDao {
 
   @Override
   public Flow<List<TaskEntity>> getAllActiveTasks() {
-    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at` FROM tasks WHERE is_archived = 0 ORDER BY is_done ASC, is_pinned DESC, priority DESC, position ASC, created_at DESC";
+    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at`, `tasks`.`recurrence_type` AS `recurrence_type`, `tasks`.`recurrence_interval` AS `recurrence_interval`, `tasks`.`recurrence_days_of_week` AS `recurrence_days_of_week`, `tasks`.`alarm_lead_mins` AS `alarm_lead_mins`, `tasks`.`alarm_repeat_interval_mins` AS `alarm_repeat_interval_mins`, `tasks`.`alarm_snooze_mins` AS `alarm_snooze_mins`, `tasks`.`location_name` AS `location_name`, `tasks`.`latitude` AS `latitude`, `tasks`.`longitude` AS `longitude` FROM tasks WHERE is_archived = 0 ORDER BY is_done ASC, is_pinned DESC, priority DESC, position ASC, created_at DESC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
     return CoroutinesRoom.createFlow(__db, false, new String[] {"tasks"}, new Callable<List<TaskEntity>>() {
       @Override
@@ -2004,6 +2528,15 @@ public final class TaskDao_Impl implements TaskDao {
           final int _cursorIndexOfSubtasksRaw = 17;
           final int _cursorIndexOfAttachmentUri = 18;
           final int _cursorIndexOfUpdatedAt = 19;
+          final int _cursorIndexOfRecurrenceType = 20;
+          final int _cursorIndexOfRecurrenceInterval = 21;
+          final int _cursorIndexOfRecurrenceDaysOfWeek = 22;
+          final int _cursorIndexOfAlarmLeadMins = 23;
+          final int _cursorIndexOfAlarmRepeatIntervalMins = 24;
+          final int _cursorIndexOfAlarmSnoozeMins = 25;
+          final int _cursorIndexOfLocationName = 26;
+          final int _cursorIndexOfLatitude = 27;
+          final int _cursorIndexOfLongitude = 28;
           final List<TaskEntity> _result = new ArrayList<TaskEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final TaskEntity _item;
@@ -2089,7 +2622,41 @@ public final class TaskDao_Impl implements TaskDao {
             }
             final long _tmpUpdatedAt;
             _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
             _result.add(_item);
           }
           return _result;
@@ -2103,6 +2670,177 @@ public final class TaskDao_Impl implements TaskDao {
         _statement.release();
       }
     });
+  }
+
+  @Override
+  public Object getAllActiveTasksDirect(final Continuation<? super List<TaskEntity>> $completion) {
+    final String _sql = "SELECT `tasks`.`id` AS `id`, `tasks`.`title` AS `title`, `tasks`.`note` AS `note`, `tasks`.`priority` AS `priority`, `tasks`.`due_at` AS `due_at`, `tasks`.`position` AS `position`, `tasks`.`is_done` AS `is_done`, `tasks`.`is_archived` AS `is_archived`, `tasks`.`created_at` AS `created_at`, `tasks`.`completed_at` AS `completed_at`, `tasks`.`category` AS `category`, `tasks`.`reminder_at` AS `reminder_at`, `tasks`.`is_pinned` AS `is_pinned`, `tasks`.`recurrence` AS `recurrence`, `tasks`.`estimated_minutes` AS `estimated_minutes`, `tasks`.`spent_minutes` AS `spent_minutes`, `tasks`.`color_hex` AS `color_hex`, `tasks`.`subtasks_raw` AS `subtasks_raw`, `tasks`.`attachment_uri` AS `attachment_uri`, `tasks`.`updated_at` AS `updated_at`, `tasks`.`recurrence_type` AS `recurrence_type`, `tasks`.`recurrence_interval` AS `recurrence_interval`, `tasks`.`recurrence_days_of_week` AS `recurrence_days_of_week`, `tasks`.`alarm_lead_mins` AS `alarm_lead_mins`, `tasks`.`alarm_repeat_interval_mins` AS `alarm_repeat_interval_mins`, `tasks`.`alarm_snooze_mins` AS `alarm_snooze_mins`, `tasks`.`location_name` AS `location_name`, `tasks`.`latitude` AS `latitude`, `tasks`.`longitude` AS `longitude` FROM tasks WHERE is_archived = 0 AND is_done = 0";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
+    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<List<TaskEntity>>() {
+      @Override
+      @NonNull
+      public List<TaskEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = 0;
+          final int _cursorIndexOfTitle = 1;
+          final int _cursorIndexOfNote = 2;
+          final int _cursorIndexOfPriority = 3;
+          final int _cursorIndexOfDueAt = 4;
+          final int _cursorIndexOfPosition = 5;
+          final int _cursorIndexOfIsDone = 6;
+          final int _cursorIndexOfIsArchived = 7;
+          final int _cursorIndexOfCreatedAt = 8;
+          final int _cursorIndexOfCompletedAt = 9;
+          final int _cursorIndexOfCategory = 10;
+          final int _cursorIndexOfReminderAt = 11;
+          final int _cursorIndexOfIsPinned = 12;
+          final int _cursorIndexOfRecurrence = 13;
+          final int _cursorIndexOfEstimatedMinutes = 14;
+          final int _cursorIndexOfSpentMinutes = 15;
+          final int _cursorIndexOfColorHex = 16;
+          final int _cursorIndexOfSubtasksRaw = 17;
+          final int _cursorIndexOfAttachmentUri = 18;
+          final int _cursorIndexOfUpdatedAt = 19;
+          final int _cursorIndexOfRecurrenceType = 20;
+          final int _cursorIndexOfRecurrenceInterval = 21;
+          final int _cursorIndexOfRecurrenceDaysOfWeek = 22;
+          final int _cursorIndexOfAlarmLeadMins = 23;
+          final int _cursorIndexOfAlarmRepeatIntervalMins = 24;
+          final int _cursorIndexOfAlarmSnoozeMins = 25;
+          final int _cursorIndexOfLocationName = 26;
+          final int _cursorIndexOfLatitude = 27;
+          final int _cursorIndexOfLongitude = 28;
+          final List<TaskEntity> _result = new ArrayList<TaskEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final TaskEntity _item;
+            final int _tmpId;
+            _tmpId = _cursor.getInt(_cursorIndexOfId);
+            final String _tmpTitle;
+            _tmpTitle = _cursor.getString(_cursorIndexOfTitle);
+            final String _tmpNote;
+            if (_cursor.isNull(_cursorIndexOfNote)) {
+              _tmpNote = null;
+            } else {
+              _tmpNote = _cursor.getString(_cursorIndexOfNote);
+            }
+            final int _tmpPriority;
+            _tmpPriority = _cursor.getInt(_cursorIndexOfPriority);
+            final Long _tmpDueAt;
+            if (_cursor.isNull(_cursorIndexOfDueAt)) {
+              _tmpDueAt = null;
+            } else {
+              _tmpDueAt = _cursor.getLong(_cursorIndexOfDueAt);
+            }
+            final int _tmpPosition;
+            _tmpPosition = _cursor.getInt(_cursorIndexOfPosition);
+            final boolean _tmpIsDone;
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsDone);
+            _tmpIsDone = _tmp != 0;
+            final boolean _tmpIsArchived;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfIsArchived);
+            _tmpIsArchived = _tmp_1 != 0;
+            final long _tmpCreatedAt;
+            _tmpCreatedAt = _cursor.getLong(_cursorIndexOfCreatedAt);
+            final Long _tmpCompletedAt;
+            if (_cursor.isNull(_cursorIndexOfCompletedAt)) {
+              _tmpCompletedAt = null;
+            } else {
+              _tmpCompletedAt = _cursor.getLong(_cursorIndexOfCompletedAt);
+            }
+            final String _tmpCategory;
+            if (_cursor.isNull(_cursorIndexOfCategory)) {
+              _tmpCategory = null;
+            } else {
+              _tmpCategory = _cursor.getString(_cursorIndexOfCategory);
+            }
+            final Long _tmpReminderAt;
+            if (_cursor.isNull(_cursorIndexOfReminderAt)) {
+              _tmpReminderAt = null;
+            } else {
+              _tmpReminderAt = _cursor.getLong(_cursorIndexOfReminderAt);
+            }
+            final boolean _tmpIsPinned;
+            final int _tmp_2;
+            _tmp_2 = _cursor.getInt(_cursorIndexOfIsPinned);
+            _tmpIsPinned = _tmp_2 != 0;
+            final String _tmpRecurrence;
+            if (_cursor.isNull(_cursorIndexOfRecurrence)) {
+              _tmpRecurrence = null;
+            } else {
+              _tmpRecurrence = _cursor.getString(_cursorIndexOfRecurrence);
+            }
+            final int _tmpEstimatedMinutes;
+            _tmpEstimatedMinutes = _cursor.getInt(_cursorIndexOfEstimatedMinutes);
+            final int _tmpSpentMinutes;
+            _tmpSpentMinutes = _cursor.getInt(_cursorIndexOfSpentMinutes);
+            final String _tmpColorHex;
+            if (_cursor.isNull(_cursorIndexOfColorHex)) {
+              _tmpColorHex = null;
+            } else {
+              _tmpColorHex = _cursor.getString(_cursorIndexOfColorHex);
+            }
+            final String _tmpSubtasksRaw;
+            if (_cursor.isNull(_cursorIndexOfSubtasksRaw)) {
+              _tmpSubtasksRaw = null;
+            } else {
+              _tmpSubtasksRaw = _cursor.getString(_cursorIndexOfSubtasksRaw);
+            }
+            final String _tmpAttachmentUri;
+            if (_cursor.isNull(_cursorIndexOfAttachmentUri)) {
+              _tmpAttachmentUri = null;
+            } else {
+              _tmpAttachmentUri = _cursor.getString(_cursorIndexOfAttachmentUri);
+            }
+            final long _tmpUpdatedAt;
+            _tmpUpdatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
+            final String _tmpRecurrenceType;
+            _tmpRecurrenceType = _cursor.getString(_cursorIndexOfRecurrenceType);
+            final int _tmpRecurrenceInterval;
+            _tmpRecurrenceInterval = _cursor.getInt(_cursorIndexOfRecurrenceInterval);
+            final String _tmpRecurrenceDaysOfWeek;
+            if (_cursor.isNull(_cursorIndexOfRecurrenceDaysOfWeek)) {
+              _tmpRecurrenceDaysOfWeek = null;
+            } else {
+              _tmpRecurrenceDaysOfWeek = _cursor.getString(_cursorIndexOfRecurrenceDaysOfWeek);
+            }
+            final int _tmpAlarmLeadMins;
+            _tmpAlarmLeadMins = _cursor.getInt(_cursorIndexOfAlarmLeadMins);
+            final int _tmpAlarmRepeatIntervalMins;
+            _tmpAlarmRepeatIntervalMins = _cursor.getInt(_cursorIndexOfAlarmRepeatIntervalMins);
+            final int _tmpAlarmSnoozeMins;
+            _tmpAlarmSnoozeMins = _cursor.getInt(_cursorIndexOfAlarmSnoozeMins);
+            final String _tmpLocationName;
+            if (_cursor.isNull(_cursorIndexOfLocationName)) {
+              _tmpLocationName = null;
+            } else {
+              _tmpLocationName = _cursor.getString(_cursorIndexOfLocationName);
+            }
+            final Double _tmpLatitude;
+            if (_cursor.isNull(_cursorIndexOfLatitude)) {
+              _tmpLatitude = null;
+            } else {
+              _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            }
+            final Double _tmpLongitude;
+            if (_cursor.isNull(_cursorIndexOfLongitude)) {
+              _tmpLongitude = null;
+            } else {
+              _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            }
+            _item = new TaskEntity(_tmpId,_tmpTitle,_tmpNote,_tmpPriority,_tmpDueAt,_tmpPosition,_tmpIsDone,_tmpIsArchived,_tmpCreatedAt,_tmpCompletedAt,_tmpCategory,_tmpReminderAt,_tmpIsPinned,_tmpRecurrence,_tmpEstimatedMinutes,_tmpSpentMinutes,_tmpColorHex,_tmpSubtasksRaw,_tmpAttachmentUri,_tmpUpdatedAt,_tmpRecurrenceType,_tmpRecurrenceInterval,_tmpRecurrenceDaysOfWeek,_tmpAlarmLeadMins,_tmpAlarmRepeatIntervalMins,_tmpAlarmSnoozeMins,_tmpLocationName,_tmpLatitude,_tmpLongitude);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+          _statement.release();
+        }
+      }
+    }, $completion);
   }
 
   @NonNull

@@ -2,6 +2,11 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_calendar"
+        android:icon="@android:drawable/ic_menu_my_calendar"
+        android:title="Calendar"
+        app:showAsAction="always" />
+    <item
         android:id="@+id/action_add_task"
         android:icon="@android:drawable/ic_menu_add"
         android:title="@string/add_task_title"

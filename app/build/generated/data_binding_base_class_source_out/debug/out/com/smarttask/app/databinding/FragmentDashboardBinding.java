@@ -13,6 +13,7 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
@@ -27,10 +28,16 @@ public final class FragmentDashboardBinding implements ViewBinding {
   private final CoordinatorLayout rootView;
 
   @NonNull
+  public final MaterialButton btnOpenSmartPlan;
+
+  @NonNull
   public final MaterialCardView cardNextPending;
 
   @NonNull
   public final MaterialCardView cardProgress;
+
+  @NonNull
+  public final MaterialCardView cardSmartPlanBanner;
 
   @NonNull
   public final Chip chipFilterCompleted;
@@ -46,6 +53,9 @@ public final class FragmentDashboardBinding implements ViewBinding {
 
   @NonNull
   public final ChipGroup chipGroupFilter;
+
+  @NonNull
+  public final Chip chipStreakBadge;
 
   @NonNull
   public final FloatingActionButton fabAddTask;
@@ -87,24 +97,29 @@ public final class FragmentDashboardBinding implements ViewBinding {
   public final TextView tvTotalCount;
 
   private FragmentDashboardBinding(@NonNull CoordinatorLayout rootView,
-      @NonNull MaterialCardView cardNextPending, @NonNull MaterialCardView cardProgress,
+      @NonNull MaterialButton btnOpenSmartPlan, @NonNull MaterialCardView cardNextPending,
+      @NonNull MaterialCardView cardProgress, @NonNull MaterialCardView cardSmartPlanBanner,
       @NonNull Chip chipFilterCompleted, @NonNull Chip chipFilterHighPriority,
       @NonNull Chip chipFilterOverdue, @NonNull Chip chipFilterTodo,
-      @NonNull ChipGroup chipGroupFilter, @NonNull FloatingActionButton fabAddTask,
-      @NonNull LinearLayout layoutEmptyState, @NonNull ProgressBar progressBar,
-      @NonNull RecyclerView rvTasks, @NonNull TextView tvCompletedCount,
-      @NonNull TextView tvCurrentDate, @NonNull TextView tvGreeting,
-      @NonNull TextView tvNextPendingSubtitle, @NonNull TextView tvNextPendingTitle,
-      @NonNull TextView tvOverdueCount, @NonNull TextView tvPendingCount,
-      @NonNull TextView tvProgressPercentage, @NonNull TextView tvTotalCount) {
+      @NonNull ChipGroup chipGroupFilter, @NonNull Chip chipStreakBadge,
+      @NonNull FloatingActionButton fabAddTask, @NonNull LinearLayout layoutEmptyState,
+      @NonNull ProgressBar progressBar, @NonNull RecyclerView rvTasks,
+      @NonNull TextView tvCompletedCount, @NonNull TextView tvCurrentDate,
+      @NonNull TextView tvGreeting, @NonNull TextView tvNextPendingSubtitle,
+      @NonNull TextView tvNextPendingTitle, @NonNull TextView tvOverdueCount,
+      @NonNull TextView tvPendingCount, @NonNull TextView tvProgressPercentage,
+      @NonNull TextView tvTotalCount) {
     this.rootView = rootView;
+    this.btnOpenSmartPlan = btnOpenSmartPlan;
     this.cardNextPending = cardNextPending;
     this.cardProgress = cardProgress;
+    this.cardSmartPlanBanner = cardSmartPlanBanner;
     this.chipFilterCompleted = chipFilterCompleted;
     this.chipFilterHighPriority = chipFilterHighPriority;
     this.chipFilterOverdue = chipFilterOverdue;
     this.chipFilterTodo = chipFilterTodo;
     this.chipGroupFilter = chipGroupFilter;
+    this.chipStreakBadge = chipStreakBadge;
     this.fabAddTask = fabAddTask;
     this.layoutEmptyState = layoutEmptyState;
     this.progressBar = progressBar;
@@ -147,6 +162,12 @@ public final class FragmentDashboardBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnOpenSmartPlan;
+      MaterialButton btnOpenSmartPlan = ViewBindings.findChildViewById(rootView, id);
+      if (btnOpenSmartPlan == null) {
+        break missingId;
+      }
+
       id = R.id.cardNextPending;
       MaterialCardView cardNextPending = ViewBindings.findChildViewById(rootView, id);
       if (cardNextPending == null) {
@@ -156,6 +177,12 @@ public final class FragmentDashboardBinding implements ViewBinding {
       id = R.id.cardProgress;
       MaterialCardView cardProgress = ViewBindings.findChildViewById(rootView, id);
       if (cardProgress == null) {
+        break missingId;
+      }
+
+      id = R.id.cardSmartPlanBanner;
+      MaterialCardView cardSmartPlanBanner = ViewBindings.findChildViewById(rootView, id);
+      if (cardSmartPlanBanner == null) {
         break missingId;
       }
 
@@ -186,6 +213,12 @@ public final class FragmentDashboardBinding implements ViewBinding {
       id = R.id.chipGroupFilter;
       ChipGroup chipGroupFilter = ViewBindings.findChildViewById(rootView, id);
       if (chipGroupFilter == null) {
+        break missingId;
+      }
+
+      id = R.id.chipStreakBadge;
+      Chip chipStreakBadge = ViewBindings.findChildViewById(rootView, id);
+      if (chipStreakBadge == null) {
         break missingId;
       }
 
@@ -267,11 +300,12 @@ public final class FragmentDashboardBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentDashboardBinding((CoordinatorLayout) rootView, cardNextPending,
-          cardProgress, chipFilterCompleted, chipFilterHighPriority, chipFilterOverdue,
-          chipFilterTodo, chipGroupFilter, fabAddTask, layoutEmptyState, progressBar, rvTasks,
-          tvCompletedCount, tvCurrentDate, tvGreeting, tvNextPendingSubtitle, tvNextPendingTitle,
-          tvOverdueCount, tvPendingCount, tvProgressPercentage, tvTotalCount);
+      return new FragmentDashboardBinding((CoordinatorLayout) rootView, btnOpenSmartPlan,
+          cardNextPending, cardProgress, cardSmartPlanBanner, chipFilterCompleted,
+          chipFilterHighPriority, chipFilterOverdue, chipFilterTodo, chipGroupFilter,
+          chipStreakBadge, fabAddTask, layoutEmptyState, progressBar, rvTasks, tvCompletedCount,
+          tvCurrentDate, tvGreeting, tvNextPendingSubtitle, tvNextPendingTitle, tvOverdueCount,
+          tvPendingCount, tvProgressPercentage, tvTotalCount);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

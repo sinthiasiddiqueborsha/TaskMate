@@ -1,5 +1,6 @@
 package com.smarttask.app.data.notification
 
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -11,6 +12,9 @@ import com.smarttask.app.R
 import com.smarttask.app.data.local.TaskEntity
 import com.smarttask.app.ui.main.MainActivity
 import com.smarttask.app.ui.task.TaskDetailsActivity
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 object NotificationHelper {
 
@@ -55,22 +59,33 @@ object NotificationHelper {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        val snoozeIntent = Intent(context, SnoozeActionReceiver::class.java).apply {
+            action = SnoozeActionReceiver.ACTION_SNOOZE_TASK
+            putExtra("TASK_ID", task.id)
+            putExtra(SnoozeActionReceiver.EXTRA_SNOOZE_MINUTES, 15)
+        }
+        val snoozePendingIntent = PendingIntent.getBroadcast(
+            context,
+            task.id,
+            snoozeIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
         val notification = NotificationCompat.Builder(context, CHANNEL_ID_REMINDER)
             .setSmallIcon(android.R.drawable.ic_menu_today)
             .setContentTitle("Task Reminder: ${task.title}")
-            .setContentText(task.note ?: "Your task is due soon.")
+            .setContentText(task.note ?: "Your task deadline is approaching.")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
+            .addAction(android.R.drawable.ic_popup_reminder, "Snooze 15m", snoozePendingIntent)
             .build()
 
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         notificationManager.notify(task.id + 2000, notification)
     }
 
-    fun updateStickyNotification(context: Context, task: TaskEntity?) {
-        val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-
+    fun buildStickyNotification(context: Context, task: TaskEntity?): Notification {
         if (task == null) {
             val openIntent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -82,16 +97,20 @@ object NotificationHelper {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
-            val notification = NotificationCompat.Builder(context, CHANNEL_ID_STICKY)
+            val builder = NotificationCompat.Builder(context, CHANNEL_ID_STICKY)
                 .setSmallIcon(android.R.drawable.ic_menu_today)
-                .setContentTitle("SmartTask")
-                .setContentText("All Tasks Completed! 🎉 Tap to add new tasks.")
+                .setContentTitle("SmartTask Productivity")
+                .setContentText("All tasks completed! 🎉 Tap to add new tasks.")
                 .setOngoing(true)
+                .setAutoCancel(false)
+                .setOnlyAlertOnce(true)
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .setCategory(NotificationCompat.CATEGORY_SERVICE)
                 .setContentIntent(openPendingIntent)
-                .build()
 
-            notificationManager.notify(NOTIFICATION_ID_STICKY, notification)
-            return
+            val notification = builder.build()
+            notification.flags = notification.flags or Notification.FLAG_ONGOING_EVENT or Notification.FLAG_NO_CLEAR
+            return notification
         }
 
         val openIntent = Intent(context, TaskDetailsActivity::class.java).apply {
@@ -116,23 +135,64 @@ object NotificationHelper {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val priorityLabel = when (task.priority) {
+        val priorityBadge = when (task.priority) {
             TaskEntity.PRIORITY_HIGH -> "🔴 High Priority"
             TaskEntity.PRIORITY_LOW -> "🟢 Low Priority"
             else -> "🟡 Medium Priority"
         }
 
-        val notification = NotificationCompat.Builder(context, CHANNEL_ID_STICKY)
+        val deadlineStatus = formatDeadlineStatus(task.dueAt)
+        val categoryStr = task.category ?: "General"
+
+        val builder = NotificationCompat.Builder(context, CHANNEL_ID_STICKY)
             .setSmallIcon(android.R.drawable.ic_menu_today)
             .setContentTitle("Next Task: ${task.title}")
-            .setContentText("$priorityLabel • ${task.category ?: "General"}")
-            .setStyle(NotificationCompat.BigTextStyle().bigText("Task: ${task.title}\n${task.note ?: ""}\nPriority: $priorityLabel"))
+            .setContentText("$priorityBadge • $deadlineStatus")
+            .setSubText("Category: $categoryStr")
+            .setStyle(
+                NotificationCompat.BigTextStyle().bigText(
+                    "📌 ${task.title}\nCategory: $categoryStr\nPriority: $priorityBadge\nDeadline: $deadlineStatus"
+                )
+            )
             .setOngoing(true)
+            .setAutoCancel(false)
+            .setOnlyAlertOnce(true)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setContentIntent(openPendingIntent)
-            .addAction(android.R.drawable.ic_menu_send, "Done", donePendingIntent)
+            .addAction(android.R.drawable.ic_menu_send, "DONE", donePendingIntent)
             .addAction(android.R.drawable.ic_menu_view, "Open", openPendingIntent)
-            .build()
 
+        val notification = builder.build()
+        notification.flags = notification.flags or Notification.FLAG_ONGOING_EVENT or Notification.FLAG_NO_CLEAR
+        return notification
+    }
+
+    fun updateStickyNotification(context: Context, task: TaskEntity?) {
+        val notification = buildStickyNotification(context, task)
+        val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         notificationManager.notify(NOTIFICATION_ID_STICKY, notification)
+    }
+
+    private fun formatDeadlineStatus(dueAt: Long?): String {
+        if (dueAt == null) return "No Deadline"
+        val now = System.currentTimeMillis()
+        val diff = dueAt - now
+
+        return when {
+            diff < -60 * 1000L -> "⚠️ Overdue"
+            diff in -60 * 1000L..0L -> "Due now"
+            diff < 60 * 1000L -> "Due in < 1m"
+            diff < 60 * 60 * 1000L -> "Due in ${diff / (60 * 1000L)}m"
+            diff < 24 * 60 * 60 * 1000L -> {
+                val hours = diff / (60 * 60 * 1000L)
+                val mins = (diff % (60 * 60 * 1000L)) / (60 * 1000L)
+                if (mins > 0) "Due in ${hours}h ${mins}m" else "Due in ${hours}h"
+            }
+            else -> {
+                val format = SimpleDateFormat("MMM dd, hh:mm a", Locale.getDefault())
+                "Due ${format.format(Date(dueAt))}"
+            }
+        }
     }
 }
